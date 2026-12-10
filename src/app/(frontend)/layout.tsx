@@ -1,39 +1,57 @@
 import type { Metadata } from 'next'
-import { Manrope, Inter } from 'next/font/google'
-import '../globals.css'
 
-const manrope = Manrope({
-  subsets: ['latin'],
-  variable: '--font-manrope',
-  weight: ['400', '600', '700', '800'],
+import { Barlow, Barlow_Semi_Condensed } from 'next/font/google'
+import { draftMode } from 'next/headers'
+import React from 'react'
+
+import { AdminBar } from '@/components/AdminBar'
+import { Footer } from '@/Footer/Component'
+import { Header } from '@/Header/Component'
+import { cn } from '@/utilities/ui'
+import { getServerSideURL } from '@/utilities/getURL'
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
+
+import './globals.css'
+
+const barlow = Barlow({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-barlow',
+  display: 'swap',
 })
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  weight: ['400', '500', '600'],
+const barlowCondensed = Barlow_Semi_Condensed({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['600', '700'],
+  variable: '--font-barlow-condensed',
+  display: 'swap',
 })
 
-export const metadata: Metadata = {
-  title: 'Kristín Stefanía - Ökukennsla',
-  description:
-    'Fagleg B-réttinda ökukennsla á höfuðborgarsvæðinu og Suðurnesjum. Beinskipting og sjálfskipting.',
-}
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { isEnabled } = await draftMode()
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="is">
+    <html className={cn(barlow.variable, barlowCondensed.variable)} lang="is">
       <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          rel="stylesheet"
-        />
+        <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
       </head>
-      <body
-        className={`${manrope.variable} ${inter.variable} bg-background text-on-surface font-body`}
-      >
-        {children}
+      <body>
+        <a
+          href="#efni"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-sign text-ink px-4 py-2 rounded-md"
+        >
+          Fara beint í efni
+        </a>
+        <AdminBar adminBarProps={{ preview: isEnabled }} />
+        <Header />
+        <main id="efni">{children}</main>
+        <Footer />
       </body>
     </html>
   )
+}
+
+export const metadata: Metadata = {
+  metadataBase: new URL(getServerSideURL()),
+  openGraph: mergeOpenGraph(),
 }

@@ -1,0 +1,59 @@
+import type { GlobalConfig } from 'payload'
+
+import { revalidateGlobal } from '@/hooks/revalidateGlobal'
+
+export const Settings: GlobalConfig = {
+  slug: 'settings',
+  label: 'Upplýsingar um fyrirtækið',
+  admin: {
+    group: 'Stillingar',
+    description: 'Þessar upplýsingar birtast víða á vefnum, t.d. í haus, fæti og á sambandssíðu.',
+  },
+  access: { read: () => true },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'name', type: 'text', label: 'Nafn', required: true, admin: { width: '50%' } },
+        {
+          name: 'tagline',
+          type: 'text',
+          label: 'Starfsheiti',
+          admin: { width: '50%', description: 'Birtist undir nafninu efst á síðunni.' },
+        },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'phone',
+          type: 'text',
+          label: 'Símanúmer',
+          admin: { width: '50%', description: 'Eins og það á að birtast, t.d. „888 1234“.' },
+        },
+        { name: 'email', type: 'email', label: 'Netfang', admin: { width: '50%' } },
+      ],
+    },
+    {
+      name: 'phoneHours',
+      type: 'text',
+      label: 'Hvenær má hringja?',
+      admin: { description: 'T.d. „Virka daga kl. 9–18“. Má vera autt.' },
+    },
+    {
+      name: 'serviceArea',
+      type: 'text',
+      label: 'Þjónustusvæði',
+      admin: { description: 'T.d. „Höfuðborgarsvæðið og Suðurnes“.' },
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'instagram', type: 'text', label: 'Instagram slóð', admin: { width: '50%' } },
+        { name: 'facebook', type: 'text', label: 'Facebook slóð', admin: { width: '50%' } },
+      ],
+    },
+  ],
+  hooks: { afterChange: [revalidateGlobal('settings')] },
+}

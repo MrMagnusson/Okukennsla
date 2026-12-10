@@ -1,49 +1,65 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { is } from '@payloadcms/translations/languages/is'
+import sharp from 'sharp'
 import path from 'path'
+import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
-import { buildConfig } from 'payload'
-import { sqliteAdapter } from '@payloadcms/db-sqlite'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
 
-import { Users } from './collections/Users'
 import { Media } from './collections/Media'
-import { ContactSubmissions } from './collections/ContactSubmissions'
-
-import { SiteSettings } from './globals/SiteSettings'
-import { HomePage } from './globals/HomePage'
-import { PricingPage } from './globals/PricingPage'
-import { ContactPage } from './globals/ContactPage'
+import { Pages } from './collections/Pages'
+import { Users } from './collections/Users'
+import { Footer } from './Footer/config'
+import { Header } from './Header/config'
+import { Settings } from './globals/Settings'
+import { migrations } from './migrations'
+import { plugins } from './plugins'
+import { defaultLexical } from '@/fields/defaultLexical'
+import { getServerSideURL } from './utilities/getURL'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
   admin: {
+    importMap: { baseDir: path.resolve(dirname) },
     user: Users.slug,
-    meta: {
-      titleSuffix: '- Kristín Stefanía Admin',
-    },
-    importMap: {
-      baseDir: path.resolve(dirname),
+    meta: { titleSuffix: ' – Vefstjórn' },
+    livePreview: {
+      breakpoints: [
+        { label: 'Sími', name: 'mobile', width: 375, height: 667 },
+        { label: 'Spjaldtölva', name: 'tablet', width: 768, height: 1024 },
+        { label: 'Tölva', name: 'desktop', width: 1440, height: 900 },
+      ],
     },
   },
-  collections: [Users, Media, ContactSubmissions],
-  globals: [SiteSettings, HomePage, PricingPage, ContactPage],
-  editor: lexicalEditor({}),
-  secret: process.env.PAYLOAD_SECRET || 'fallback-secret-for-development',
-  typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  i18n: {
+    supportedLanguages: { is },
+    fallbackLanguage: 'is',
   },
-  db: sqliteAdapter({
-    client: {
-      url: process.env.DATABASE_URI || 'file:./database.db',
-    },
+  editor: defaultLexical,
+  db: postgresAdapter({
+    pool: { connectionString: process.env.DATABASE_URL || '' },
+    // Breytingar á gagnagrunni fara alltaf í gegnum migrations (npm run payload migrate:create).
+    push: false,
+    // Í framleiðslu er gagnagrunnurinn uppfærður með „payload migrate“ (sjá „ci“ í package.json).
+    prodMigrations: migrations,
   }),
-  upload: {
-    limits: {
-      fileSize: 10_000_000,
+  collections: [Pages, Media, Users],
+  cors: [getServerSideURL()].filter(Boolean),
+  globals: [Settings, Header, Footer],
+  plugins,
+  secret: process.env.PAYLOAD_SECRET || '',
+  sharp,
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+  jobs: {
+    access: {
+      run: ({ req }: { req: PayloadRequest }): boolean => {
+        if (req.user) return true
+        const secret = process.env.CRON_SECRET
+        if (!secret) return false
+        return req.headers.get('authorization') === `Bearer ${secret}`
+      },
     },
-  },
-  graphQL: {
-    disable: true,
+    tasks: [],
   },
 })
