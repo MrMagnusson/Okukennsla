@@ -21,22 +21,25 @@ import { cn } from '@/utilities/ui'
 
 import { Section, SectionHeading } from './Section'
 
+const card = 'bg-white rounded-lg border border-line/70 shadow-soft'
+const kickerClass = 'text-sm font-semibold text-clay'
+
 /* ---------- Skref: tímalína eftir miðlínu vegar ---------- */
 export const StepsBlock: React.FC<StepsProps> = ({ heading, intro, items }) => (
-  <Section tone="paper">
+  <Section tone="white">
     <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
       <SectionHeading heading={heading} intro={intro} className="lg:sticky lg:top-10 self-start" />
       <ol className="relative">
-        <span aria-hidden className="absolute left-[11px] top-3 bottom-3 w-1 road-dash" />
+        <span aria-hidden className="absolute left-[15px] top-4 bottom-4 w-[3px] road-dash" />
         {(items || []).map((item, i) => (
-          <li key={item.id || i} className="relative pl-14 pb-10 last:pb-0">
+          <li key={item.id || i} className="relative pl-16 pb-10 last:pb-0">
             <span
               aria-hidden
-              className="absolute left-0 top-1 grid place-items-center size-[26px] bg-ink text-white text-xs font-bold rounded-[4px]"
+              className="absolute left-0 top-0.5 grid place-items-center size-[33px] bg-pine text-white text-sm font-semibold font-display rounded-md ring-4 ring-white"
             >
               {i + 1}
             </span>
-            <h3 className="text-2xl md:text-[1.75rem]">{item.title}</h3>
+            <h3 className="text-xl md:text-2xl">{item.title}</h3>
             {item.text && <p className="mt-2 text-muted max-w-xl">{item.text}</p>}
           </li>
         ))}
@@ -48,20 +51,20 @@ export const StepsBlock: React.FC<StepsProps> = ({ heading, intro, items }) => (
 /* ---------- Valkostir hlið við hlið ---------- */
 export const OptionsBlock: React.FC<OptionsProps> = ({ heading, items }) => (
   <Section>
-    <SectionHeading heading={heading} className="mb-12" />
+    <SectionHeading heading={heading} className="mb-10" />
     <div
       className={cn(
-        'grid gap-10 md:gap-12',
+        'grid gap-6',
         (items || []).length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2',
       )}
     >
       {(items || []).map((item, i) => (
-        <div key={item.id || i} className="border-t-4 border-ink pt-6">
-          {item.kicker && <p className="font-semibold text-muted">{item.kicker}</p>}
-          <h3 className="mt-1 text-3xl md:text-4xl">{item.title}</h3>
+        <div key={item.id || i} className={cn(card, 'p-7 md:p-9 flex flex-col')}>
+          {item.kicker && <p className={kickerClass}>{item.kicker}</p>}
+          <h3 className="mt-2 text-2xl md:text-[1.75rem]">{item.title}</h3>
           {item.text && <p className="mt-4 text-ink-soft whitespace-pre-line">{item.text}</p>}
           {item.enableLink && item.link && (
-            <CMSLink {...item.link} appearance="link" size="clear" className="mt-5 text-base" />
+            <CMSLink {...item.link} appearance="link" size="clear" className="mt-6 self-start text-base" />
           )}
         </div>
       ))}
@@ -69,7 +72,7 @@ export const OptionsBlock: React.FC<OptionsProps> = ({ heading, items }) => (
   </Section>
 )
 
-/* ---------- Verðskrá: eins og verðtafla, ekki spjöld ---------- */
+/* ---------- Verðskrá: einföld verðtafla ---------- */
 export const PriceListBlock: React.FC<PriceListProps> = ({
   heading,
   intro,
@@ -78,39 +81,45 @@ export const PriceListBlock: React.FC<PriceListProps> = ({
   links,
 }) => (
   <Section>
-    <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
       <SectionHeading heading={heading} intro={intro} className="self-start" />
       <div>
-        <ul className="border-t-4 border-ink">
+        <ul className={cn(card, 'divide-y divide-line/70 px-6 md:px-8')}>
           {(items || []).map((item, i) => (
-            <li key={item.id || i} className="border-b border-line py-6">
+            <li key={item.id || i} className="py-5 md:py-6">
               <div className="flex items-baseline gap-4">
-                <h3 className="text-2xl flex items-center gap-3 flex-wrap">
+                <h3 className="text-lg md:text-xl flex items-center gap-3 flex-wrap">
                   {item.name}
                   {item.highlight && (
-                    <span className="font-sans text-xs font-semibold bg-sign text-ink px-2 py-1 rounded-[3px] tracking-wide">
+                    <span className="font-sans text-xs font-semibold bg-coral/15 text-clay px-2.5 py-1 rounded-full">
                       Mælt með
                     </span>
                   )}
                 </h3>
                 <span
                   aria-hidden
-                  className="flex-1 border-b-2 border-dotted border-line translate-y-[-4px] hidden sm:block"
+                  className="flex-1 border-b-2 border-dotted border-line translate-y-[-5px] hidden sm:block"
                 />
                 <p className="ml-auto text-right shrink-0">
-                  <span className="font-display font-bold text-2xl tabular-nums">{item.price}</span>
+                  <span className="font-display font-semibold text-lg md:text-xl text-pine tabular-nums">
+                    {item.price}
+                  </span>
                   {item.unit && <span className="block text-sm text-muted">{item.unit}</span>}
                 </p>
               </div>
-              {item.description && <p className="mt-2 text-muted max-w-xl">{item.description}</p>}
+              {item.description && <p className="mt-1.5 text-muted max-w-xl">{item.description}</p>}
             </li>
           ))}
         </ul>
-        {note && <p className="mt-5 text-sm text-muted whitespace-pre-line">{note}</p>}
+        {note && (
+          <p className="mt-5 text-muted whitespace-pre-line border-l-[3px] border-coral pl-4">
+            {note}
+          </p>
+        )}
         {(links || []).length > 0 && (
           <div className="mt-8">
             {(links || []).map(({ link }, i) => (
-              <CMSLink key={i} {...link} appearance="ink" />
+              <CMSLink key={i} {...link} appearance="default" />
             ))}
           </div>
         )}
@@ -123,10 +132,10 @@ export const PriceListBlock: React.FC<PriceListProps> = ({
 export const AboutBlock: React.FC<AboutProps> = ({ kicker, heading, text, media, quote }) => {
   const hasImage = media && typeof media === 'object'
   return (
-    <Section tone="paper">
+    <Section tone="white">
       <div className={cn('grid gap-12 items-center', hasImage && 'lg:grid-cols-2 lg:gap-20')}>
         {hasImage && (
-          <div className="relative aspect-[4/5] max-w-md w-full overflow-hidden rounded-md bg-line">
+          <div className="relative aspect-[4/5] max-w-md w-full overflow-hidden rounded-lg bg-sage">
             <Media
               fill
               resource={media}
@@ -136,12 +145,12 @@ export const AboutBlock: React.FC<AboutProps> = ({ kicker, heading, text, media,
           </div>
         )}
         <div className="max-w-xl">
-          {kicker && <p className="font-semibold text-muted">{kicker}</p>}
-          <h2 className="mt-1 text-4xl md:text-5xl">{heading}</h2>
+          {kicker && <p className={kickerClass}>{kicker}</p>}
+          <h2 className="mt-2 text-3xl md:text-[2.5rem]">{heading}</h2>
           {text && <RichText data={text} enableGutter={false} className="mt-6 prose-lg" />}
           {quote?.text && (
-            <figure className="mt-10 border-l-4 border-sign pl-6">
-              <blockquote className="text-xl font-medium text-ink whitespace-pre-line">
+            <figure className="mt-10 rounded-lg bg-sage p-6 md:p-7">
+              <blockquote className="text-lg md:text-xl font-medium text-ink whitespace-pre-line">
                 „{quote.text}“
               </blockquote>
               {quote.author && (
@@ -160,14 +169,14 @@ export const FaqBlock: React.FC<FaqProps> = ({ heading, items }) => (
   <Section>
     <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
       <SectionHeading heading={heading} className="self-start" />
-      <div className="border-t-4 border-ink">
+      <div className={cn(card, 'divide-y divide-line/70 px-6 md:px-8')}>
         {(items || []).map((item, i) => (
-          <details key={item.id || i} className="group border-b border-line">
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg md:text-xl font-semibold [&::-webkit-details-marker]:hidden">
+          <details key={item.id || i} className="group">
+            <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
               {item.question}
               <span
                 aria-hidden
-                className="relative mt-2 size-4 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-ink after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:bg-ink after:transition-transform group-open:after:scale-y-0"
+                className="relative mt-1.5 size-4 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-pine after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:bg-pine after:transition-transform group-open:after:scale-y-0"
               />
             </summary>
             <p className="pb-6 -mt-1 text-ink-soft max-w-2xl whitespace-pre-line">{item.answer}</p>
@@ -178,19 +187,19 @@ export const FaqBlock: React.FC<FaqProps> = ({ heading, items }) => (
   </Section>
 )
 
-/* ---------- Gulur hvatningarborði ---------- */
+/* ---------- Grænn hvatningarborði ---------- */
 export const CtaBlock: React.FC<CtaProps> = async ({ heading, text, showPhone, links }) => {
   const settings = showPhone ? await getCachedGlobal('settings', 0)() : null
   return (
-    <Section tone="sign" className="py-14 md:py-20">
+    <Section tone="pine" className="py-14 md:py-20">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <h2 className="text-4xl md:text-5xl">{heading}</h2>
-          {text && <p className="mt-4 text-lg text-ink/80">{text}</p>}
+          <h2 className="text-3xl md:text-[2.5rem] text-white">{heading}</h2>
+          {text && <p className="mt-4 text-lg text-white/75">{text}</p>}
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">
           {settings?.phone && (
-            <Button asChild variant="ink" size="lg">
+            <Button asChild variant="light" size="lg">
               <a href={phoneHref(settings.phone)}>Hringdu í {settings.phone}</a>
             </Button>
           )}
@@ -198,7 +207,7 @@ export const CtaBlock: React.FC<CtaProps> = async ({ heading, text, showPhone, l
             <CMSLink
               key={i}
               {...link}
-              appearance={i === 0 && !settings?.phone ? 'ink' : 'outline'}
+              appearance={i === 0 && !settings?.phone ? 'light' : 'outlineLight'}
               size="lg"
             />
           ))}
@@ -221,7 +230,7 @@ export const MediaBlock: React.FC<MediaProps> = ({ media, caption }) => (
     <figure>
       <Media
         resource={media}
-        imgClassName="w-full h-auto rounded-md"
+        imgClassName="w-full h-auto rounded-lg"
         size="(min-width: 1216px) 1136px, 100vw"
       />
       {caption && <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>}

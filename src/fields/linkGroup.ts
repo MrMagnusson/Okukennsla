@@ -4,7 +4,7 @@ import deepMerge from '@/utilities/deepMerge'
 import { link } from './link'
 
 /**
- * Listi af hnöppum (mest tveir). Fyrri hnappurinn er gulur, sá seinni með ramma.
+ * Listi af hnöppum (mest tveir). Fyrri hnappurinn er grænn, sá seinni með ramma.
  */
 export const buttons = (overrides: Partial<ArrayField> = {}): Field =>
   deepMerge(
@@ -15,7 +15,7 @@ export const buttons = (overrides: Partial<ArrayField> = {}): Field =>
       labels: { singular: 'Hnappur', plural: 'Hnappar' },
       maxRows: 2,
       admin: {
-        description: 'Fyrri hnappurinn er áberandi (gulur), sá seinni hógværari.',
+        description: 'Fyrri hnappurinn er áberandi (grænn), sá seinni hógværari.',
         initCollapsed: true,
         components: { RowLabel: '@/components/admin/RowLabel#LinkRowLabel' },
       },

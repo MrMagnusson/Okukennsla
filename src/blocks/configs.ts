@@ -186,7 +186,7 @@ export const FaqBlock: Block = {
 export const CtaBlock: Block = {
   slug: 'cta',
   interfaceName: 'CtaBlock',
-  labels: { singular: 'Hvatning (gulur borði)', plural: 'Hvatningar' },
+  labels: { singular: 'Hvatning (grænn borði)', plural: 'Hvatningar' },
   admin: { group: 'Efni' },
   fields: [
     { ...heading(), required: true },

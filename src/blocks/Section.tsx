@@ -3,19 +3,19 @@ import React from 'react'
 
 type Props = {
   children: React.ReactNode
-  tone?: 'white' | 'paper' | 'ink' | 'sign'
+  tone?: 'canvas' | 'white' | 'sage' | 'pine'
   className?: string
   id?: string
 }
 
 const tones = {
+  canvas: 'bg-canvas',
   white: 'bg-white',
-  paper: 'bg-paper',
-  ink: 'bg-ink text-white',
-  sign: 'bg-sign text-ink',
+  sage: 'bg-sage',
+  pine: 'bg-pine text-white',
 }
 
-export const Section: React.FC<Props> = ({ children, tone = 'white', className, id }) => (
+export const Section: React.FC<Props> = ({ children, tone = 'canvas', className, id }) => (
   <section id={id} className={cn(tones[tone], 'py-16 md:py-24', className)}>
     <div className="container">{children}</div>
   </section>
@@ -28,7 +28,7 @@ export const SectionHeading: React.FC<{
 }> = ({ heading, intro, className }) =>
   heading || intro ? (
     <div className={cn('max-w-2xl', className)}>
-      {heading && <h2 className="text-4xl md:text-5xl">{heading}</h2>}
+      {heading && <h2 className="text-3xl md:text-[2.5rem]">{heading}</h2>}
       {intro && <p className="mt-4 text-lg text-muted">{intro}</p>}
     </div>
   ) : null

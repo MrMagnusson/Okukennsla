@@ -14,11 +14,10 @@ export async function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="mt-auto bg-ink text-white/75">
-      <div aria-hidden className="h-1 road-dash-x opacity-90" />
+    <footer className="mt-auto bg-pine-deep text-white/75">
       <div className="container py-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
-          <p className="font-display font-bold text-2xl text-white">{settings?.name}</p>
+          <p className="font-display font-semibold text-xl text-white">{settings?.name}</p>
           {settings?.tagline && <p className="text-white/60">{settings.tagline}</p>}
           {footer?.text && <p className="mt-4">{footer.text}</p>}
         </div>

@@ -20,40 +20,47 @@ export const FormBlock: React.FC<FormBlockProps> = async ({
   const settings = showContact ? await getCachedGlobal('settings', 0)() : null
   const hasContact = Boolean(settings?.phone || settings?.email || settings?.serviceArea)
 
+  const linkClass = 'hover:text-pine hover:underline decoration-coral decoration-2 underline-offset-4'
+
   return (
     <Section>
       <div
         className={cn(
-          'grid gap-12',
-          hasContact && 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20',
+          'grid gap-10',
+          hasContact && 'lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-12',
         )}
       >
-        <div className="self-start">
-          <SectionHeading heading={heading} intro={intro} />
-          {hasContact && settings && (
-            <dl className="mt-10 space-y-6 border-t-4 border-ink pt-6">
+        <div className="bg-white rounded-lg border border-line/70 shadow-soft p-6 md:p-10">
+          <SectionHeading heading={heading} intro={intro} className="mb-8" />
+          <ContactForm form={form as unknown as FormType} />
+        </div>
+        {hasContact && settings && (
+          <aside className="self-start rounded-lg bg-sage p-6 md:p-8 lg:sticky lg:top-24">
+            <p className="font-display font-semibold text-lg">{settings.name}</p>
+            {settings.tagline && <p className="text-muted">{settings.tagline}</p>}
+            <dl className="mt-6 space-y-5 border-t border-line pt-6">
               {settings.phone && (
                 <div>
-                  <dt className="text-muted">Sími</dt>
+                  <dt className="text-sm text-muted">Sími</dt>
                   <dd>
                     <a
-                      className="font-display font-bold text-3xl hover:underline decoration-sign"
+                      className={cn('font-display font-semibold text-2xl text-pine tabular-nums', linkClass)}
                       href={phoneHref(settings.phone)}
                     >
                       {settings.phone}
                     </a>
                     {settings.phoneHours && (
-                      <span className="block text-muted">{settings.phoneHours}</span>
+                      <span className="block text-sm text-muted">{settings.phoneHours}</span>
                     )}
                   </dd>
                 </div>
               )}
               {settings.email && (
                 <div>
-                  <dt className="text-muted">Netfang</dt>
+                  <dt className="text-sm text-muted">Netfang</dt>
                   <dd>
                     <a
-                      className="text-xl font-semibold break-all hover:underline decoration-sign"
+                      className={cn('font-semibold break-all', linkClass)}
                       href={`mailto:${settings.email}`}
                     >
                       {settings.email}
@@ -63,16 +70,13 @@ export const FormBlock: React.FC<FormBlockProps> = async ({
               )}
               {settings.serviceArea && (
                 <div>
-                  <dt className="text-muted">Þjónustusvæði</dt>
-                  <dd className="text-xl font-semibold">{settings.serviceArea}</dd>
+                  <dt className="text-sm text-muted">Þjónustusvæði</dt>
+                  <dd className="font-semibold">{settings.serviceArea}</dd>
                 </div>
               )}
             </dl>
-          )}
-        </div>
-        <div className={cn(hasContact && 'lg:bg-paper lg:p-10 lg:rounded-md')}>
-          <ContactForm form={form as unknown as FormType} />
-        </div>
+          </aside>
+        )}
       </div>
     </Section>
   )

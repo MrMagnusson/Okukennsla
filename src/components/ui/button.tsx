@@ -4,15 +4,17 @@ import { type VariantProps, cva } from 'class-variance-authority'
 import * as React from 'react'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:size-[1.1em]',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-colors duration-150 ease-out disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:size-[1.1em]',
   {
     variants: {
       variant: {
-        default: 'bg-sign text-ink hover:bg-sign-dark',
-        ink: 'bg-ink text-white hover:bg-ink-soft',
-        outline: 'border-2 border-current bg-transparent hover:bg-ink/5',
-        outlineLight: 'border-2 border-white/60 text-white bg-transparent hover:border-white',
-        link: 'underline decoration-sign decoration-2 underline-offset-4 hover:decoration-ink',
+        default: 'bg-pine text-white hover:bg-pine-soft shadow-soft',
+        ink: 'bg-pine text-white hover:bg-pine-soft',
+        light: 'bg-white text-pine hover:bg-sage',
+        accent: 'bg-coral text-pine-deep hover:bg-[#e98d75] shadow-[0_10px_30px_-10px_rgb(224_122_95/0.6)]',
+        outline: 'border border-line bg-white text-ink hover:border-pine/50 hover:bg-sage',
+        outlineLight: 'border border-white/40 text-white bg-transparent hover:bg-white/10',
+        link: 'text-pine underline decoration-coral decoration-2 underline-offset-4 hover:decoration-pine',
       },
       size: {
         clear: '',

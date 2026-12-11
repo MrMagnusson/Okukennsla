@@ -165,7 +165,7 @@ export interface Page {
     heading?: string | null;
     intro?: string | null;
     /**
-     * Fyrri hnappurinn er áberandi (gulur), sá seinni hógværari.
+     * Fyrri hnappurinn er áberandi (grænn), sá seinni hógværari.
      */
     links?:
       | {
@@ -393,7 +393,7 @@ export interface PriceListBlock {
    */
   note?: string | null;
   /**
-   * Fyrri hnappurinn er áberandi (gulur), sá seinni hógværari.
+   * Fyrri hnappurinn er áberandi (grænn), sá seinni hógværari.
    */
   links?:
     | {
@@ -483,7 +483,7 @@ export interface CtaBlock {
    */
   showPhone?: boolean | null;
   /**
-   * Fyrri hnappurinn er áberandi (gulur), sá seinni hógværari.
+   * Fyrri hnappurinn er áberandi (grænn), sá seinni hógværari.
    */
   links?:
     | {

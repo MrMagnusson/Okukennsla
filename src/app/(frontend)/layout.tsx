@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { Barlow, Barlow_Semi_Condensed } from 'next/font/google'
+import { Instrument_Sans, Sora } from 'next/font/google'
 import { draftMode } from 'next/headers'
 import React from 'react'
 
@@ -13,17 +13,17 @@ import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
 import './globals.css'
 
-const barlow = Barlow({
+const instrument = Instrument_Sans({
   subsets: ['latin', 'latin-ext'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-barlow',
+  variable: '--font-instrument',
   display: 'swap',
 })
 
-const barlowCondensed = Barlow_Semi_Condensed({
+const sora = Sora({
   subsets: ['latin', 'latin-ext'],
-  weight: ['600', '700'],
-  variable: '--font-barlow-condensed',
+  weight: ['500', '600', '700'],
+  variable: '--font-sora',
   display: 'swap',
 })
 
@@ -31,14 +31,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { isEnabled } = await draftMode()
 
   return (
-    <html className={cn(barlow.variable, barlowCondensed.variable)} lang="is">
+    <html className={cn(instrument.variable, sora.variable)} lang="is">
       <head>
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
       </head>
       <body>
         <a
           href="#efni"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-sign text-ink px-4 py-2 rounded-md"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-pine text-white px-4 py-2 rounded-md"
         >
           Fara beint í efni
         </a>

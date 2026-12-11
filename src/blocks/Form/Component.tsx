@@ -58,7 +58,7 @@ export const ContactForm: React.FC<{ form: FormType }> = ({ form }) => {
 
   if (hasSubmitted && confirmationType === 'message') {
     return (
-      <div role="status" className="border-l-4 border-sign bg-paper p-6 rounded-md">
+      <div role="status" className="border-l-4 border-pine bg-sage p-6 rounded-md">
         {confirmationMessage ? (
           <RichText data={confirmationMessage} enableGutter={false} />
         ) : (
