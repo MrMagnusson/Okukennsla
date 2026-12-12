@@ -15,6 +15,7 @@ import { cn } from '@/utilities/ui'
 import { Controller } from 'react-hook-form'
 
 import { Error } from '../Error'
+import { ChoosePlaceholder, RequiredMark } from '../RequiredMark'
 import { Width } from '../Width'
 
 export const Select: React.FC<
@@ -29,7 +30,7 @@ export const Select: React.FC<
         {label}
         {required && (
           <span className="required text-destructive">
-            * <span className="sr-only">(nauðsynlegt)</span>
+            <RequiredMark />
           </span>
         )}
       </Label>
@@ -43,7 +44,7 @@ export const Select: React.FC<
           return (
             <SelectComponent onValueChange={(val) => onChange(val)} value={controlledValue?.value}>
               <SelectTrigger className={cn(fieldClass, 'h-12 w-full text-base')} id={name}>
-                <SelectValue placeholder="Veldu…" />
+                <SelectValue placeholder={<ChoosePlaceholder />} />
               </SelectTrigger>
               <SelectContent>
                 {options.map(({ label, value }) => {

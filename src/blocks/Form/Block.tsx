@@ -3,7 +3,7 @@ import React from 'react'
 
 import type { FormBlock as FormBlockProps } from '@/payload-types'
 
-import { phoneHref } from '@/utilities/contact'
+import { formatPhone, phoneHref } from '@/utilities/contact'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import { cn } from '@/utilities/ui'
 import { getT } from '@/i18n/server'
@@ -22,7 +22,8 @@ export const FormBlock: React.FC<FormBlockProps> = async ({
   const hasContact = Boolean(settings?.phone || settings?.email || settings?.serviceArea)
 
   const t = getT()
-  const linkClass = 'hover:text-pine hover:underline decoration-coral decoration-2 underline-offset-4'
+  const linkClass =
+    'hover:text-pine hover:underline decoration-coral decoration-2 underline-offset-4'
 
   return (
     <Section>
@@ -46,10 +47,13 @@ export const FormBlock: React.FC<FormBlockProps> = async ({
                   <dt className="text-sm text-muted">{t.phone}</dt>
                   <dd>
                     <a
-                      className={cn('font-display font-semibold text-2xl text-pine tabular-nums', linkClass)}
+                      className={cn(
+                        'font-display font-semibold text-2xl text-pine tabular-nums',
+                        linkClass,
+                      )}
                       href={phoneHref(settings.phone)}
                     >
-                      {settings.phone}
+                      {formatPhone(settings.phone)}
                     </a>
                     {settings.phoneHours && (
                       <span className="block text-sm text-muted">{settings.phoneHours}</span>

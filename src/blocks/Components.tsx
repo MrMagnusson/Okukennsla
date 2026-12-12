@@ -16,7 +16,7 @@ import { Media } from '@/components/Media'
 import RichText from '@/components/RichText'
 import { JsonLd } from '@/components/JsonLd'
 import { Button } from '@/components/ui/button'
-import { phoneHref } from '@/utilities/contact'
+import { formatPhone, phoneHref } from '@/utilities/contact'
 import { getLocale, getT } from '@/i18n/server'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import { businessId, formatPrice, parsePrice, real } from '@/utilities/seo'
@@ -178,7 +178,9 @@ export const AboutBlock: React.FC<AboutProps> = ({ kicker, heading, text, media,
           {quote?.text && (
             <figure className="mt-10 rounded-lg bg-sage p-6 md:p-7">
               <blockquote className="text-lg md:text-xl font-medium text-ink whitespace-pre-line">
-                „{quote.text}“
+                {getT().quoteOpen}
+                {quote.text}
+                {getT().quoteClose}
               </blockquote>
               {quote.author && (
                 <figcaption className="mt-3 text-muted">— {quote.author}</figcaption>
@@ -246,7 +248,7 @@ export const CtaBlock: React.FC<CtaProps> = async ({ heading, text, showPhone, l
           {settings?.phone && (
             <Button asChild variant="light" size="lg">
               <a href={phoneHref(settings.phone)}>
-                {getT().callUs} {settings.phone}
+                {getT().callUs} {formatPhone(settings.phone)}
               </a>
             </Button>
           )}
