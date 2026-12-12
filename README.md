@@ -30,7 +30,7 @@ Fyrsta heimsókn á `/admin` biður þig um að búa til notanda.
 
 ## Uppsetning á Vercel
 
-1. Tengja GitHub-geymsluna við nýtt Vercel-verkefni (Root Directory: `website`).
+1. Tengja GitHub-geymsluna við nýtt Vercel-verkefni (Root Directory: `./`).
 2. Build Command: `npm run ci` (keyrir gagnagrunnsflutninga og svo smíði).
 3. Setja `PAYLOAD_SECRET`, `PREVIEW_SECRET` og `CRON_SECRET` undir Settings → Environment Variables.
 4. Storage → **Neon** (gagnagrunnur) og Storage → **Blob** (myndir), tengja bæði við verkefnið.
