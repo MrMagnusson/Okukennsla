@@ -42,6 +42,8 @@ export const Media: CollectionConfig = {
     adminThumbnail: 'thumbnail',
     focalPoint: true,
     mimeTypes: ['image/*'],
+    // Of stórar myndir (t.d. beint úr myndavél) eru minnkaðar við upphleðslu.
+    resizeOptions: { width: 2560, height: 2560, fit: 'inside', withoutEnlargement: true },
     imageSizes: [
       { name: 'thumbnail', width: 300 },
       { name: 'medium', width: 900 },
