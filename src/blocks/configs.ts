@@ -110,7 +110,7 @@ export const PriceListBlock: Block = {
               type: 'text',
               label: 'Verð',
               required: true,
-              admin: { width: '25%', description: 'T.d. „14.500 kr.“' },
+              admin: { width: '25%', description: 'T.d. „14500 kr.“ Þúsundapunktur bætist við sjálfkrafa.' },
             },
             {
               name: 'unit',

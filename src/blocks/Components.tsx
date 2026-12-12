@@ -17,9 +17,9 @@ import RichText from '@/components/RichText'
 import { JsonLd } from '@/components/JsonLd'
 import { Button } from '@/components/ui/button'
 import { phoneHref } from '@/utilities/contact'
-import { getT } from '@/i18n/server'
+import { getLocale, getT } from '@/i18n/server'
 import { getCachedGlobal } from '@/utilities/getGlobals'
-import { businessId, parsePrice, real } from '@/utilities/seo'
+import { businessId, formatPrice, parsePrice, real } from '@/utilities/seo'
 import { cn } from '@/utilities/ui'
 
 import { Section, SectionHeading } from './Section'
@@ -127,7 +127,7 @@ export const PriceListBlock: React.FC<PriceListProps> = ({
                   />
                   <p className="ml-auto text-right shrink-0">
                     <span className="font-display font-semibold text-lg md:text-xl text-pine tabular-nums">
-                      {item.price}
+                      {formatPrice(item.price, getLocale())}
                     </span>
                     {item.unit && <span className="block text-sm text-muted">{item.unit}</span>}
                   </p>
