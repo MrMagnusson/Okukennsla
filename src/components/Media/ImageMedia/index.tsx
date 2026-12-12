@@ -30,10 +30,14 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
   let objectPosition: string | undefined
 
   if (!src && resource && typeof resource === 'object') {
-    width = resource.width ?? undefined
-    height = resource.height ?? undefined
+    // Notum 1600 punkta útgáfuna ef hún er til. Frummyndin getur verið risastór (t.d. 15 MB
+    // beint úr myndavél) og myndaþjónustan þyrfti þá að sækja hana alla í hvert sinn.
+    const large = resource.sizes?.large
+    const useLarge = Boolean(large?.url && large.width && large.height)
+    width = (useLarge ? large?.width : resource.width) ?? undefined
+    height = (useLarge ? large?.height : resource.height) ?? undefined
     alt = altFromProps ?? resource.alt ?? ''
-    src = getMediaUrl(resource.url, resource.updatedAt)
+    src = getMediaUrl(useLarge ? large?.url : resource.url, resource.updatedAt)
     if (typeof resource.focalX === 'number' && typeof resource.focalY === 'number') {
       objectPosition = `${resource.focalX}% ${resource.focalY}%`
     }
