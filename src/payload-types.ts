@@ -236,6 +236,8 @@ export interface Media {
    * Stutt lýsing fyrir blinda og leitarvélar, t.d. „Kristín við kennslubílinn í Hafnarfirði“.
    */
   alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
   folder?: (number | null) | FolderInterface;
   updatedAt: string;
   createdAt: string;
@@ -1156,6 +1158,8 @@ export interface FormBlockSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  prefix?: T;
+  _objectKey?: T;
   folder?: T;
   updatedAt?: T;
   createdAt?: T;
