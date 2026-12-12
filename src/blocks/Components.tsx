@@ -155,26 +155,25 @@ export const PriceListBlock: React.FC<PriceListProps> = ({
   )
 }
 
-/* ---------- Um kennarann ---------- */
+/* ---------- Um kennarann: andlitsmynd við nafnið ---------- */
 export const AboutBlock: React.FC<AboutProps> = ({ kicker, heading, text, media, quote }) => {
   const hasImage = media && typeof media === 'object'
   return (
     <Section tone="white">
-      <div className={cn('grid gap-12 items-center', hasImage && 'lg:grid-cols-2 lg:gap-20')}>
-        {hasImage && (
-          <div className="relative aspect-[4/5] max-w-md w-full overflow-hidden rounded-lg bg-sage">
-            <Media
-              fill
-              resource={media}
-              imgClassName="object-cover"
-              size="(min-width: 1024px) 40vw, 90vw"
-            />
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+        <div className="flex items-center gap-5 md:gap-6 self-start">
+          {hasImage && (
+            <div className="relative size-24 md:size-32 shrink-0 overflow-hidden rounded-full bg-sage ring-4 ring-white shadow-soft outline outline-1 outline-line">
+              <Media fill resource={media} imgClassName="object-cover" size="128px" />
+            </div>
+          )}
+          <div>
+            {kicker && <p className={kickerClass}>{kicker}</p>}
+            <h2 className="mt-1 text-3xl md:text-[2.5rem]">{heading}</h2>
           </div>
-        )}
-        <div className="max-w-xl">
-          {kicker && <p className={kickerClass}>{kicker}</p>}
-          <h2 className="mt-2 text-3xl md:text-[2.5rem]">{heading}</h2>
-          {text && <RichText data={text} enableGutter={false} className="mt-6 prose-lg" />}
+        </div>
+        <div className="max-w-2xl">
+          {text && <RichText data={text} enableGutter={false} className="prose-lg" />}
           {quote?.text && (
             <figure className="mt-10 rounded-lg bg-sage p-6 md:p-7">
               <blockquote className="text-lg md:text-xl font-medium text-ink whitespace-pre-line">
