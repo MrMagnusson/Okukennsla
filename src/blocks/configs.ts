@@ -9,6 +9,7 @@ import {
 
 import { link } from '@/fields/link'
 import { buttons } from '@/fields/linkGroup'
+import { localizeBlock } from '@/fields/localize'
 
 const heading = (defaultValue?: string) =>
   ({ name: 'heading', type: 'text', label: 'Fyrirsögn', defaultValue }) as const
@@ -265,4 +266,4 @@ export const pageBlocks: Block[] = [
   TextBlock,
   MediaBlock,
   FormBlock,
-]
+].map(localizeBlock)

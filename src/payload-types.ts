@@ -100,7 +100,7 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('is' | 'en') | ('is' | 'en')[];
   globals: {
     settings: Setting;
     header: Header;
@@ -111,7 +111,7 @@ export interface Config {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
   };
-  locale: null;
+  locale: 'is' | 'en';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -1466,6 +1466,10 @@ export interface Setting {
   serviceArea?: string | null;
   instagram?: string | null;
   facebook?: string | null;
+  /**
+   * Þegar hakað er við birtist val um tungumál efst á síðunni og enska útgáfan á /en. Skrifaðu enska textann fyrst: veldu „English“ efst í vefstjórninni. Þar sem enska vantar birtist íslenskan.
+   */
+  englishEnabled?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1560,6 +1564,7 @@ export interface SettingsSelect<T extends boolean = true> {
   serviceArea?: T;
   instagram?: T;
   facebook?: T;
+  englishEnabled?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
