@@ -15,6 +15,16 @@ export const parsePrice = (price?: string | null): number | undefined => {
   return digits ? Number(digits) : undefined
 }
 
+/**
+ * Setur þúsundaskil í tölur í verði: „16900 kr.“ → „16.900 kr.“ (á ensku „16,900“).
+ * Annar texti helst óbreyttur, og tölur sem þegar hafa skil líka.
+ */
+export const formatPrice = (price?: string | null, locale: 'is' | 'en' = 'is'): string => {
+  if (!price) return ''
+  const sep = locale === 'en' ? ',' : '.'
+  return price.replace(/\d{4,}/g, (digits) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, sep))
+}
+
 /** „888 1234“ → „+3548881234“. */
 export const intlPhone = (phone?: string | null): string | undefined => {
   const value = real(phone)

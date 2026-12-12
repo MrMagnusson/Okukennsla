@@ -378,7 +378,7 @@ export interface PriceListBlock {
     | {
         name?: string | null;
         /**
-         * T.d. „14.500 kr.“
+         * T.d. „14500 kr.“ Þúsundapunktur bætist við sjálfkrafa.
          */
         price: string;
         /**
