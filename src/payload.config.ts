@@ -38,7 +38,8 @@ export default buildConfig({
   },
   editor: defaultLexical,
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URL || '' },
+    // Neon í gegnum Vercel setur DATABASE_URL (eða POSTGRES_URL) sjálfkrafa.
+    pool: { connectionString: process.env.DATABASE_URL || process.env.POSTGRES_URL || '' },
     // Breytingar á gagnagrunni fara alltaf í gegnum migrations (npm run payload migrate:create).
     push: false,
     // Í framleiðslu er gagnagrunnurinn uppfærður með „payload migrate“ (sjá „ci“ í package.json).

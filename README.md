@@ -1,13 +1,13 @@
 # Vefur Kristínar Stefaníu ökukennara
 
-Next.js + [Payload CMS](https://payloadcms.com) 3, Postgres (Supabase) og hýsing á Vercel.
+Next.js + [Payload CMS](https://payloadcms.com) 3, Postgres (Neon), myndir í Vercel Blob og hýsing á Vercel.
 Allt efni vefsins er sett inn og því breytt í vefstjórninni á `/admin`.
 
 ## Efnisuppbygging
 
 - **Síður**: hver síða hefur „Efst á síðu“ (hero) og „Efni síðunnar“, sem er listi af köflum:
   Skref í ferli · Valkostir hlið við hlið · Verðskrá · Um kennarann · Algengar spurningar ·
-  Hvatning (gulur borði) · Texti · Mynd · Eyðublað. Forsíðan hefur slóðina `home`.
+  Hvatning (grænn borði) · Texti · Mynd · Eyðublað. Forsíðan hefur slóðina `home`.
 - **Upplýsingar um fyrirtækið**: nafn, símanúmer, netfang, þjónustusvæði og samfélagsmiðlar.
 - **Valmynd** og **Fótur**: tenglar efst og neðst á öllum síðum.
 - **Eyðublöð / Innsend skilaboð**: sambandsformið og allt sem sent hefur verið í gegnum það.
@@ -31,8 +31,11 @@ Fyrsta heimsókn á `/admin` biður þig um að búa til notanda.
 ## Uppsetning á Vercel
 
 1. Tengja GitHub-geymsluna við nýtt Vercel-verkefni (Root Directory: `website`).
-2. Setja allar breytur úr `.env.example` undir Settings → Environment Variables.
-3. Build Command: `npm run ci` (keyrir gagnagrunnsflutninga og svo smíði).
+2. Build Command: `npm run ci` (keyrir gagnagrunnsflutninga og svo smíði).
+3. Setja `PAYLOAD_SECRET`, `PREVIEW_SECRET` og `CRON_SECRET` undir Settings → Environment Variables.
+4. Storage → **Neon** (gagnagrunnur) og Storage → **Blob** (myndir), tengja bæði við verkefnið.
+   Vercel setur `DATABASE_URL` og `BLOB_READ_WRITE_TOKEN` sjálfkrafa.
+5. Redeploy.
 
 ## Breytingar á efnislíkani
 

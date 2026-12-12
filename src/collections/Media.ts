@@ -37,7 +37,7 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
-    // Á Vercel eru myndir vistaðar í Supabase Storage (sjá payload.config.ts). Þessi mappa er aðeins notuð í þróun.
+    // Á Vercel eru myndir vistaðar í Vercel Blob (sjá plugins/index.ts). Þessi mappa er aðeins notuð í þróun.
     staticDir: path.resolve(dirname, '../../public/media'),
     adminThumbnail: 'thumbnail',
     focalPoint: true,
