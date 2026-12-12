@@ -8,6 +8,7 @@ import RichText from '@/components/RichText'
 import { Button } from '@/components/ui/button'
 
 import { fields } from './fields'
+import { HONEYPOT_FIELD } from './honeypot'
 import { getClientSideURL } from '@/utilities/getURL'
 
 export const ContactForm: React.FC<{ form: FormType }> = ({ form }) => {
@@ -29,6 +30,11 @@ export const ContactForm: React.FC<{ form: FormType }> = ({ form }) => {
   const onSubmit = useCallback(
     async (data: Record<string, unknown>) => {
       setError(undefined)
+      // Vélmenni fylla út falda reitinn. Þá látum við eins og allt hafi gengið en sendum ekkert.
+      if (data[HONEYPOT_FIELD]) {
+        setHasSubmitted(true)
+        return
+      }
       setIsLoading(true)
       try {
         const req = await fetch(`${getClientSideURL()}/api/form-submissions`, {
@@ -70,7 +76,7 @@ export const ContactForm: React.FC<{ form: FormType }> = ({ form }) => {
 
   return (
     <FormProvider {...formMethods}>
-      <form id={String(formID)} onSubmit={handleSubmit(onSubmit)} noValidate>
+      <form id={String(formID)} className="relative" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="flex flex-wrap gap-x-[4%] gap-y-6">
           {(form.fields || []).map((field, index) => {
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -97,6 +103,12 @@ export const ContactForm: React.FC<{ form: FormType }> = ({ form }) => {
               </div>
             )
           })}
+        </div>
+        <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+          <label>
+            Vefsíða (ekki fylla út)
+            <input autoComplete="off" tabIndex={-1} type="text" {...register(HONEYPOT_FIELD)} />
+          </label>
         </div>
         {error && (
           <p role="alert" className="mt-6 text-destructive font-medium">

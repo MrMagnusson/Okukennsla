@@ -5,6 +5,7 @@ const defaultOpenGraph: Metadata['openGraph'] = {
   locale: 'is_IS',
   siteName: 'Kristín Stefanía ökukennari',
   title: 'Kristín Stefanía ökukennari',
+  images: [{ url: '/deilimynd', width: 1200, height: 630, alt: 'Kristín Stefanía ökukennari' }],
   description: 'Ökukennsla á beinskiptan og sjálfskiptan bíl á höfuðborgarsvæðinu og Suðurnesjum.',
 }
 

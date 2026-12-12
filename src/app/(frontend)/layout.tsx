@@ -7,6 +7,7 @@ import React from 'react'
 import { AdminBar } from '@/components/AdminBar'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
+import { StructuredData } from '@/components/StructuredData'
 import { cn } from '@/utilities/ui'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
@@ -46,6 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header />
         <main id="efni">{children}</main>
         <Footer />
+        <StructuredData />
       </body>
     </html>
   )
