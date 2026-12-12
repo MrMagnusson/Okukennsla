@@ -147,7 +147,16 @@ export const AboutBlock: Block = {
     },
     { ...heading(), required: true, admin: { description: 'T.d. nafn kennarans.' } },
     { name: 'text', type: 'richText', label: 'Texti', editor: richText },
-    { name: 'media', type: 'upload', relationTo: 'media', label: 'Mynd' },
+    {
+      name: 'media',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Andlitsmynd',
+      admin: {
+        description:
+          'Birtist í hring við nafnið, svo nemendur viti hver kemur á bílnum. Best er mynd þar sem andlitið er í miðjunni.',
+      },
+    },
     {
       name: 'quote',
       type: 'group',

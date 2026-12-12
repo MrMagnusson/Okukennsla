@@ -444,6 +444,9 @@ export interface AboutBlock {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Birtist í hring við nafnið, svo nemendur viti hver kemur á bílnum. Best er mynd þar sem andlitið er í miðjunni.
+   */
   media?: (number | null) | Media;
   /**
    * Skildu eftir autt ef engin umsögn á að birtast.
