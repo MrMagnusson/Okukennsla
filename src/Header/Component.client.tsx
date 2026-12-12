@@ -52,7 +52,12 @@ export const HeaderClient: React.FC<Props> = ({
       {showLanguages && (
         <div className="bg-pine-deep text-white/80 text-[0.8rem]">
           <div className="container flex items-center justify-between h-8">
-            <nav aria-label={t.language} className="flex items-center gap-1 -ml-2">
+            {phone && (
+              <a href={phoneHref(phone)} className="hover:text-white tabular-nums">
+                {t.phone} {formatPhone(phone)}
+              </a>
+            )}
+            <nav aria-label={t.language} className="flex items-center gap-1 -mr-2 ml-auto">
               {LANGUAGES.map((lang) => (
                 <Link
                   key={lang.code}
@@ -67,11 +72,6 @@ export const HeaderClient: React.FC<Props> = ({
                 </Link>
               ))}
             </nav>
-            {phone && (
-              <a href={phoneHref(phone)} className="hover:text-white tabular-nums">
-                {t.phone} {formatPhone(phone)}
-              </a>
-            )}
           </div>
         </div>
       )}
