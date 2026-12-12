@@ -14,9 +14,11 @@ import type {
 import { CMSLink } from '@/components/Link'
 import { Media } from '@/components/Media'
 import RichText from '@/components/RichText'
+import { JsonLd } from '@/components/JsonLd'
 import { Button } from '@/components/ui/button'
 import { phoneHref } from '@/utilities/contact'
 import { getCachedGlobal } from '@/utilities/getGlobals'
+import { businessId, parsePrice, real } from '@/utilities/seo'
 import { cn } from '@/utilities/ui'
 
 import { Section, SectionHeading } from './Section'
@@ -53,10 +55,7 @@ export const OptionsBlock: React.FC<OptionsProps> = ({ heading, items }) => (
   <Section>
     <SectionHeading heading={heading} className="mb-10" />
     <div
-      className={cn(
-        'grid gap-6',
-        (items || []).length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2',
-      )}
+      className={cn('grid gap-6', (items || []).length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2')}
     >
       {(items || []).map((item, i) => (
         <div key={item.id || i} className={cn(card, 'p-7 md:p-9 flex flex-col')}>
@@ -64,7 +63,12 @@ export const OptionsBlock: React.FC<OptionsProps> = ({ heading, items }) => (
           <h3 className="mt-2 text-2xl md:text-[1.75rem]">{item.title}</h3>
           {item.text && <p className="mt-4 text-ink-soft whitespace-pre-line">{item.text}</p>}
           {item.enableLink && item.link && (
-            <CMSLink {...item.link} appearance="link" size="clear" className="mt-6 self-start text-base" />
+            <CMSLink
+              {...item.link}
+              appearance="link"
+              size="clear"
+              className="mt-6 self-start text-base"
+            />
           )}
         </div>
       ))}
@@ -79,54 +83,77 @@ export const PriceListBlock: React.FC<PriceListProps> = ({
   items,
   note,
   links,
-}) => (
-  <Section>
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
-      <SectionHeading heading={heading} intro={intro} className="self-start" />
-      <div>
-        <ul className={cn(card, 'divide-y divide-line/70 px-6 md:px-8')}>
-          {(items || []).map((item, i) => (
-            <li key={item.id || i} className="py-5 md:py-6">
-              <div className="flex items-baseline gap-4">
-                <h3 className="text-lg md:text-xl flex items-center gap-3 flex-wrap">
-                  {item.name}
-                  {item.highlight && (
-                    <span className="font-sans text-xs font-semibold bg-coral/15 text-clay px-2.5 py-1 rounded-full">
-                      Mælt með
+}) => {
+  const priced = (items || []).filter((item) => parsePrice(item.price) !== undefined)
+  return (
+    <Section>
+      {priced.length > 0 && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'OfferCatalog',
+            name: heading || 'Verðskrá',
+            provider: { '@id': businessId() },
+            itemListElement: priced.map((item) => ({
+              '@type': 'Offer',
+              name: item.name,
+              description: real(item.description),
+              price: parsePrice(item.price),
+              priceCurrency: 'ISK',
+              itemOffered: { '@type': 'Service', name: item.name },
+            })),
+          }}
+        />
+      )}
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
+        <SectionHeading heading={heading} intro={intro} className="self-start" />
+        <div>
+          <ul className={cn(card, 'divide-y divide-line/70 px-6 md:px-8')}>
+            {(items || []).map((item, i) => (
+              <li key={item.id || i} className="py-5 md:py-6">
+                <div className="flex items-baseline gap-4">
+                  <h3 className="text-lg md:text-xl flex items-center gap-3 flex-wrap">
+                    {item.name}
+                    {item.highlight && (
+                      <span className="font-sans text-xs font-semibold bg-coral/15 text-clay px-2.5 py-1 rounded-full">
+                        Mælt með
+                      </span>
+                    )}
+                  </h3>
+                  <span
+                    aria-hidden
+                    className="flex-1 border-b-2 border-dotted border-line translate-y-[-5px] hidden sm:block"
+                  />
+                  <p className="ml-auto text-right shrink-0">
+                    <span className="font-display font-semibold text-lg md:text-xl text-pine tabular-nums">
+                      {item.price}
                     </span>
-                  )}
-                </h3>
-                <span
-                  aria-hidden
-                  className="flex-1 border-b-2 border-dotted border-line translate-y-[-5px] hidden sm:block"
-                />
-                <p className="ml-auto text-right shrink-0">
-                  <span className="font-display font-semibold text-lg md:text-xl text-pine tabular-nums">
-                    {item.price}
-                  </span>
-                  {item.unit && <span className="block text-sm text-muted">{item.unit}</span>}
-                </p>
-              </div>
-              {item.description && <p className="mt-1.5 text-muted max-w-xl">{item.description}</p>}
-            </li>
-          ))}
-        </ul>
-        {note && (
-          <p className="mt-5 text-muted whitespace-pre-line border-l-[3px] border-coral pl-4">
-            {note}
-          </p>
-        )}
-        {(links || []).length > 0 && (
-          <div className="mt-8">
-            {(links || []).map(({ link }, i) => (
-              <CMSLink key={i} {...link} appearance="default" />
+                    {item.unit && <span className="block text-sm text-muted">{item.unit}</span>}
+                  </p>
+                </div>
+                {item.description && (
+                  <p className="mt-1.5 text-muted max-w-xl">{item.description}</p>
+                )}
+              </li>
             ))}
-          </div>
-        )}
+          </ul>
+          {note && (
+            <p className="mt-5 text-muted whitespace-pre-line border-l-[3px] border-coral pl-4">
+              {note}
+            </p>
+          )}
+          {(links || []).length > 0 && (
+            <div className="mt-8">
+              {(links || []).map(({ link }, i) => (
+                <CMSLink key={i} {...link} appearance="default" />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
-    </div>
-  </Section>
-)
+    </Section>
+  )
+}
 
 /* ---------- Um kennarann ---------- */
 export const AboutBlock: React.FC<AboutProps> = ({ kicker, heading, text, media, quote }) => {
@@ -165,27 +192,45 @@ export const AboutBlock: React.FC<AboutProps> = ({ kicker, heading, text, media,
 }
 
 /* ---------- Algengar spurningar ---------- */
-export const FaqBlock: React.FC<FaqProps> = ({ heading, items }) => (
-  <Section>
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
-      <SectionHeading heading={heading} className="self-start" />
-      <div className={cn(card, 'divide-y divide-line/70 px-6 md:px-8')}>
-        {(items || []).map((item, i) => (
-          <details key={item.id || i} className="group">
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
-              {item.question}
-              <span
-                aria-hidden
-                className="relative mt-1.5 size-4 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-pine after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:bg-pine after:transition-transform group-open:after:scale-y-0"
-              />
-            </summary>
-            <p className="pb-6 -mt-1 text-ink-soft max-w-2xl whitespace-pre-line">{item.answer}</p>
-          </details>
-        ))}
+export const FaqBlock: React.FC<FaqProps> = ({ heading, items }) => {
+  const answered = (items || []).filter((item) => real(item.question) && real(item.answer))
+  return (
+    <Section>
+      {answered.length > 0 && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: answered.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: { '@type': 'Answer', text: item.answer },
+            })),
+          }}
+        />
+      )}
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
+        <SectionHeading heading={heading} className="self-start" />
+        <div className={cn(card, 'divide-y divide-line/70 px-6 md:px-8')}>
+          {(items || []).map((item, i) => (
+            <details key={item.id || i} className="group">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <span
+                  aria-hidden
+                  className="relative mt-1.5 size-4 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-pine after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:bg-pine after:transition-transform group-open:after:scale-y-0"
+                />
+              </summary>
+              <p className="pb-6 -mt-1 text-ink-soft max-w-2xl whitespace-pre-line">
+                {item.answer}
+              </p>
+            </details>
+          ))}
+        </div>
       </div>
-    </div>
-  </Section>
-)
+    </Section>
+  )
+}
 
 /* ---------- Grænn hvatningarborði ---------- */
 export const CtaBlock: React.FC<CtaProps> = async ({ heading, text, showPhone, links }) => {

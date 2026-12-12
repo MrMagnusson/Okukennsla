@@ -56,4 +56,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 export const metadata: Metadata = {
   metadataBase: new URL(getServerSideURL()),
   openGraph: mergeOpenGraph(),
+  // Prufuútgáfur á Vercel eiga ekki að birtast í leit, aðeins aðalvefurinn.
+  ...(process.env.VERCEL_ENV === 'preview' ? { robots: { index: false, follow: false } } : {}),
 }

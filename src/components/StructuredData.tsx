@@ -1,37 +1,49 @@
 import React from 'react'
 
+import { JsonLd } from '@/components/JsonLd'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import { getServerSideURL } from '@/utilities/getURL'
+import { businessId, intlPhone, real } from '@/utilities/seo'
 
-/** Sýnitexti eins og „[SÍMANÚMER]“ á ekki erindi til leitarvéla. */
-const real = (value?: string | null) => (value && !value.includes('[') ? value : undefined)
-
-/** Upplýsingar um fyrirtækið á formi sem Google skilur (schema.org). */
+/** Upplýsingar um ökukennsluna á formi sem Google og gervigreind skilja (schema.org). */
 export async function StructuredData() {
   const settings = await getCachedGlobal('settings', 0)().catch(() => null)
   if (!settings?.name) return null
 
-  const phone = real(settings.phone)
-  const digits = phone?.replace(/[^\d+]/g, '')
+  const url = getServerSideURL()
   const sameAs = [settings.facebook, settings.instagram].filter(Boolean)
-
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: settings.name,
-    description: real(settings.tagline),
-    url: getServerSideURL(),
-    telephone: digits ? (digits.length === 7 ? `+354${digits}` : digits) : undefined,
-    email: real(settings.email),
-    areaServed: real(settings.serviceArea),
-    address: { '@type': 'PostalAddress', addressCountry: 'IS' },
-    ...(sameAs.length > 0 ? { sameAs } : {}),
-  }
+  const area = real(settings.serviceArea)
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
+    <JsonLd
+      data={{
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'DrivingSchool',
+            '@id': businessId(),
+            name: settings.name,
+            description: real(settings.tagline),
+            url,
+            image: `${url}/deilimynd`,
+            logo: `${url}/deilimynd`,
+            telephone: intlPhone(settings.phone),
+            email: real(settings.email),
+            areaServed: area ? { '@type': 'AdministrativeArea', name: area } : undefined,
+            address: { '@type': 'PostalAddress', addressCountry: 'IS' },
+            knowsLanguage: ['is'],
+            ...(sameAs.length > 0 ? { sameAs } : {}),
+          },
+          {
+            '@type': 'WebSite',
+            '@id': `${url}/#vefur`,
+            url,
+            name: settings.name,
+            inLanguage: 'is',
+            publisher: { '@id': businessId() },
+          },
+        ],
+      }}
     />
   )
 }
