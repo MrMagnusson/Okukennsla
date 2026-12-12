@@ -6,6 +6,7 @@ import type { FormBlock as FormBlockProps } from '@/payload-types'
 import { phoneHref } from '@/utilities/contact'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import { cn } from '@/utilities/ui'
+import { getT } from '@/i18n/server'
 
 import { Section, SectionHeading } from '../Section'
 import { ContactForm } from './Component'
@@ -20,6 +21,7 @@ export const FormBlock: React.FC<FormBlockProps> = async ({
   const settings = showContact ? await getCachedGlobal('settings', 0)() : null
   const hasContact = Boolean(settings?.phone || settings?.email || settings?.serviceArea)
 
+  const t = getT()
   const linkClass = 'hover:text-pine hover:underline decoration-coral decoration-2 underline-offset-4'
 
   return (
@@ -41,7 +43,7 @@ export const FormBlock: React.FC<FormBlockProps> = async ({
             <dl className="mt-6 space-y-5 border-t border-line pt-6">
               {settings.phone && (
                 <div>
-                  <dt className="text-sm text-muted">Sími</dt>
+                  <dt className="text-sm text-muted">{t.phone}</dt>
                   <dd>
                     <a
                       className={cn('font-display font-semibold text-2xl text-pine tabular-nums', linkClass)}
@@ -57,7 +59,7 @@ export const FormBlock: React.FC<FormBlockProps> = async ({
               )}
               {settings.email && (
                 <div>
-                  <dt className="text-sm text-muted">Netfang</dt>
+                  <dt className="text-sm text-muted">{t.email}</dt>
                   <dd>
                     <a
                       className={cn('font-semibold break-all', linkClass)}
@@ -70,7 +72,7 @@ export const FormBlock: React.FC<FormBlockProps> = async ({
               )}
               {settings.serviceArea && (
                 <div>
-                  <dt className="text-sm text-muted">Þjónustusvæði</dt>
+                  <dt className="text-sm text-muted">{t.serviceArea}</dt>
                   <dd className="font-semibold">{settings.serviceArea}</dd>
                 </div>
               )}

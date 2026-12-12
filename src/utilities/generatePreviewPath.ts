@@ -6,10 +6,12 @@ type Props = {
   req: PayloadRequest
 }
 
-export const generatePreviewPath = ({ slug }: Props) => {
+export const generatePreviewPath = ({ slug, req }: Props) => {
   if (slug === undefined || slug === null) return null
 
-  const path = slug === 'home' ? '/' : `/${encodeURIComponent(slug)}`
+  const base = slug === 'home' ? '/' : `/${encodeURIComponent(slug)}`
+  // Forskoðun sýnir það tungumál sem er valið í vefstjórninni.
+  const path = req?.locale === 'en' ? (base === '/' ? '/en' : `/en${base}`) : base
 
   const params = new URLSearchParams({
     path,

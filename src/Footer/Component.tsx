@@ -3,6 +3,7 @@ import React from 'react'
 
 import { CMSLink } from '@/components/Link'
 import { phoneHref } from '@/utilities/contact'
+import { getT } from '@/i18n/server'
 
 export async function Footer() {
   const [footer, settings] = await Promise.all([
@@ -12,6 +13,7 @@ export async function Footer() {
 
   const navItems = footer?.navItems || []
   const year = new Date().getFullYear()
+  const t = getT()
 
   return (
     <footer className="mt-auto bg-pine-deep text-white/75">
@@ -23,12 +25,12 @@ export async function Footer() {
         </div>
 
         <div>
-          <h2 className="text-white text-base font-sans font-semibold mb-3">Hafðu samband</h2>
+          <h2 className="text-white text-base font-sans font-semibold mb-3">{t.contact}</h2>
           <ul className="space-y-1.5">
             {settings?.phone && (
               <li>
                 <a className="hover:text-white" href={phoneHref(settings.phone)}>
-                  Sími {settings.phone}
+                  {t.phone} {settings.phone}
                 </a>
               </li>
             )}
@@ -45,7 +47,7 @@ export async function Footer() {
 
         {(navItems.length > 0 || settings?.facebook || settings?.instagram) && (
           <div>
-            <h2 className="text-white text-base font-sans font-semibold mb-3">Á vefnum</h2>
+            <h2 className="text-white text-base font-sans font-semibold mb-3">{t.onTheWeb}</h2>
             <ul className="space-y-1.5">
               {navItems.map(({ link }, i) => (
                 <li key={i}>

@@ -4,6 +4,8 @@ import Link from 'next/link'
 import React from 'react'
 
 import type { Page } from '@/payload-types'
+import { localizePath } from '@/i18n/config'
+import { getLocale } from '@/i18n/server'
 
 export type CMSLinkData = {
   type?: 'custom' | 'reference' | null
@@ -20,7 +22,7 @@ type CMSLinkProps = CMSLinkData & {
   size?: ButtonProps['size']
 }
 
-export const getLinkHref = ({ type, reference, url }: CMSLinkData): string | null => {
+const rawHref = ({ type, reference, url }: CMSLinkData): string | null => {
   if (type === 'reference') {
     if (reference && typeof reference.value === 'object' && reference.value.slug) {
       return reference.value.slug === 'home' ? '/' : `/${reference.value.slug}`
@@ -28,6 +30,12 @@ export const getLinkHref = ({ type, reference, url }: CMSLinkData): string | nul
     return null
   }
   return url || null
+}
+
+/** Slóð tengils, á tungumáli síðunnar sem verið er að skoða (/en/… á ensku). */
+export const getLinkHref = (link: CMSLinkData): string | null => {
+  const href = rawHref(link)
+  return href ? localizePath(href, getLocale()) : null
 }
 
 export const CMSLink: React.FC<CMSLinkProps> = (props) => {

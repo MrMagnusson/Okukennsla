@@ -169,7 +169,7 @@ export interface Page {
      */
     links?:
       | {
-          link: {
+          link?: {
             type?: ('reference' | 'custom') | null;
             newTab?: boolean | null;
             reference?: {
@@ -180,7 +180,7 @@ export interface Page {
              * T.d. https://facebook.com/…, tel:+3548881234 eða mailto:netfang@dæmi.is
              */
             url?: string | null;
-            label: string;
+            label?: string | null;
           };
           id?: string | null;
         }[]
@@ -320,7 +320,7 @@ export interface StepsBlock {
   intro?: string | null;
   items?:
     | {
-        title: string;
+        title?: string | null;
         text?: string | null;
         id?: string | null;
       }[]
@@ -344,7 +344,7 @@ export interface OptionsBlock {
          * T.d. „Beinskipt“
          */
         kicker?: string | null;
-        title: string;
+        title?: string | null;
         text?: string | null;
         enableLink?: boolean | null;
         link?: {
@@ -358,7 +358,7 @@ export interface OptionsBlock {
            * T.d. https://facebook.com/…, tel:+3548881234 eða mailto:netfang@dæmi.is
            */
           url?: string | null;
-          label: string;
+          label?: string | null;
         };
         id?: string | null;
       }[]
@@ -376,7 +376,7 @@ export interface PriceListBlock {
   intro?: string | null;
   items?:
     | {
-        name: string;
+        name?: string | null;
         /**
          * T.d. „14.500 kr.“
          */
@@ -399,7 +399,7 @@ export interface PriceListBlock {
    */
   links?:
     | {
-        link: {
+        link?: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
           reference?: {
@@ -410,7 +410,7 @@ export interface PriceListBlock {
            * T.d. https://facebook.com/…, tel:+3548881234 eða mailto:netfang@dæmi.is
            */
           url?: string | null;
-          label: string;
+          label?: string | null;
         };
         id?: string | null;
       }[]
@@ -428,7 +428,7 @@ export interface AboutBlock {
   /**
    * T.d. nafn kennarans.
    */
-  heading: string;
+  heading?: string | null;
   text?: {
     root: {
       type: string;
@@ -467,8 +467,8 @@ export interface FaqBlock {
   heading?: string | null;
   items?:
     | {
-        question: string;
-        answer: string;
+        question?: string | null;
+        answer?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -481,7 +481,7 @@ export interface FaqBlock {
  * via the `definition` "CtaBlock".
  */
 export interface CtaBlock {
-  heading: string;
+  heading?: string | null;
   text?: string | null;
   /**
    * Símanúmerið kemur úr „Upplýsingar um fyrirtækið“.
@@ -492,7 +492,7 @@ export interface CtaBlock {
    */
   links?:
     | {
-        link: {
+        link?: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
           reference?: {
@@ -503,7 +503,7 @@ export interface CtaBlock {
            * T.d. https://facebook.com/…, tel:+3548881234 eða mailto:netfang@dæmi.is
            */
           url?: string | null;
-          label: string;
+          label?: string | null;
         };
         id?: string | null;
       }[]
@@ -517,7 +517,7 @@ export interface CtaBlock {
  * via the `definition` "TextBlock".
  */
 export interface TextBlock {
-  content: {
+  content?: {
     root: {
       type: string;
       children: {
@@ -531,7 +531,7 @@ export interface TextBlock {
       version: number;
     };
     [k: string]: unknown;
-  };
+  } | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'text';
@@ -1487,7 +1487,7 @@ export interface Header {
   id: number;
   navItems?:
     | {
-        link: {
+        link?: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
           reference?: {
@@ -1498,14 +1498,14 @@ export interface Header {
            * T.d. https://facebook.com/…, tel:+3548881234 eða mailto:netfang@dæmi.is
            */
           url?: string | null;
-          label: string;
+          label?: string | null;
         };
         id?: string | null;
       }[]
     | null;
   showCta?: boolean | null;
   cta?: {
-    link: {
+    link?: {
       type?: ('reference' | 'custom') | null;
       newTab?: boolean | null;
       reference?: {
@@ -1516,7 +1516,7 @@ export interface Header {
        * T.d. https://facebook.com/…, tel:+3548881234 eða mailto:netfang@dæmi.is
        */
       url?: string | null;
-      label: string;
+      label?: string | null;
     };
   };
   updatedAt?: string | null;
@@ -1536,7 +1536,7 @@ export interface Footer {
   text?: string | null;
   navItems?:
     | {
-        link: {
+        link?: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
           reference?: {
@@ -1547,7 +1547,7 @@ export interface Footer {
            * T.d. https://facebook.com/…, tel:+3548881234 eða mailto:netfang@dæmi.is
            */
           url?: string | null;
-          label: string;
+          label?: string | null;
         };
         id?: string | null;
       }[]

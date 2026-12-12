@@ -7,7 +7,7 @@ import { businessId, intlPhone, real } from '@/utilities/seo'
 
 /** Upplýsingar um ökukennsluna á formi sem Google og gervigreind skilja (schema.org). */
 export async function StructuredData() {
-  const settings = await getCachedGlobal('settings', 0)().catch(() => null)
+  const settings = await getCachedGlobal('settings', 0, 'is')().catch(() => null)
   if (!settings?.name) return null
 
   const url = getServerSideURL()
@@ -31,7 +31,7 @@ export async function StructuredData() {
             email: real(settings.email),
             areaServed: area ? { '@type': 'AdministrativeArea', name: area } : undefined,
             address: { '@type': 'PostalAddress', addressCountry: 'IS' },
-            knowsLanguage: ['is'],
+            knowsLanguage: settings?.englishEnabled ? ['is', 'en'] : ['is'],
             ...(sameAs.length > 0 ? { sameAs } : {}),
           },
           {

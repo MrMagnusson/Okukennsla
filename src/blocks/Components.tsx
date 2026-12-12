@@ -17,6 +17,7 @@ import RichText from '@/components/RichText'
 import { JsonLd } from '@/components/JsonLd'
 import { Button } from '@/components/ui/button'
 import { phoneHref } from '@/utilities/contact'
+import { getT } from '@/i18n/server'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import { businessId, parsePrice, real } from '@/utilities/seo'
 import { cn } from '@/utilities/ui'
@@ -92,7 +93,7 @@ export const PriceListBlock: React.FC<PriceListProps> = ({
           data={{
             '@context': 'https://schema.org',
             '@type': 'OfferCatalog',
-            name: heading || 'Verðskrá',
+            name: heading || getT().priceList,
             provider: { '@id': businessId() },
             itemListElement: priced.map((item) => ({
               '@type': 'Offer',
@@ -116,7 +117,7 @@ export const PriceListBlock: React.FC<PriceListProps> = ({
                     {item.name}
                     {item.highlight && (
                       <span className="font-sans text-xs font-semibold bg-coral/15 text-clay px-2.5 py-1 rounded-full">
-                        Mælt með
+                        {getT().recommended}
                       </span>
                     )}
                   </h3>
@@ -244,7 +245,9 @@ export const CtaBlock: React.FC<CtaProps> = async ({ heading, text, showPhone, l
         <div className="flex flex-wrap gap-3 shrink-0">
           {settings?.phone && (
             <Button asChild variant="light" size="lg">
-              <a href={phoneHref(settings.phone)}>Hringdu í {settings.phone}</a>
+              <a href={phoneHref(settings.phone)}>
+                {getT().callUs} {settings.phone}
+              </a>
             </Button>
           )}
           {(links || []).map(({ link }, i) => (
@@ -262,11 +265,12 @@ export const CtaBlock: React.FC<CtaProps> = async ({ heading, text, showPhone, l
 }
 
 /* ---------- Texti ---------- */
-export const TextBlock: React.FC<TextProps> = ({ content }) => (
-  <Section className="py-12 md:py-16">
-    <RichText data={content} enableGutter={false} className="max-w-3xl prose-lg" />
-  </Section>
-)
+export const TextBlock: React.FC<TextProps> = ({ content }) =>
+  content ? (
+    <Section className="py-12 md:py-16">
+      <RichText data={content} enableGutter={false} className="max-w-3xl prose-lg" />
+    </Section>
+  ) : null
 
 /* ---------- Mynd ---------- */
 export const MediaBlock: React.FC<MediaProps> = ({ media, caption }) => (
