@@ -56,6 +56,8 @@ export const plugins: Plugin[] = [
   }),
   vercelBlobStorage({
     enabled: Boolean(blobToken),
+    // Sömu reitir í gagnagrunni hvort sem geymslan er virk (Vercel) eða ekki (eigin tölva).
+    alwaysInsertFields: true,
     token: blobToken,
     // Myndir sóttar beint úr geymslunni í stað þess að fara í gegnum vefþjóninn.
     collections: { media: { disablePayloadAccessControl: true } },
