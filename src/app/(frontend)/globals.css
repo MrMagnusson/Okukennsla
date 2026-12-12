@@ -42,6 +42,8 @@
   --color-border: var(--color-line);
   --color-input: var(--color-line);
   --color-ring: var(--color-pine);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-ink);
   --color-accent: var(--color-sage);
   --color-accent-foreground: var(--color-ink);
   --color-muted-foreground: var(--color-muted);
