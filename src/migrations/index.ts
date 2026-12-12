@@ -3,6 +3,7 @@ import * as migration_20261212_121903_myndageymsla from './20261212_121903_mynda
 import * as migration_20261212_122500_seed_content from './20261212_122500_seed_content';
 import * as migration_20261212_122002_enska_utgafa from './20261212_122002_enska_utgafa';
 import * as migration_20261212_130000_ensk_thyding from './20261212_130000_ensk_thyding';
+import * as migration_20261212_140000_ensk_thyding_lagfaering from './20261212_140000_ensk_thyding_lagfaering';
 
 export const migrations = [
   {
@@ -29,5 +30,10 @@ export const migrations = [
     up: migration_20261212_130000_ensk_thyding.up,
     down: migration_20261212_130000_ensk_thyding.down,
     name: '20261212_130000_ensk_thyding',
+  },
+  {
+    up: migration_20261212_140000_ensk_thyding_lagfaering.up,
+    down: migration_20261212_140000_ensk_thyding_lagfaering.down,
+    name: '20261212_140000_ensk_thyding_lagfaering',
   },
 ];

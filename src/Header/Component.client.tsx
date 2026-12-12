@@ -6,7 +6,7 @@ import React, { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { localizePath, switchLocalePath, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionary'
-import { phoneHref } from '@/utilities/contact'
+import { formatPhone, phoneHref } from '@/utilities/contact'
 import { cn } from '@/utilities/ui'
 
 export type NavItem = { href: string; label: string; newTab: boolean }
@@ -69,7 +69,7 @@ export const HeaderClient: React.FC<Props> = ({
             </nav>
             {phone && (
               <a href={phoneHref(phone)} className="hover:text-white tabular-nums">
-                {t.phone} {phone}
+                {t.phone} {formatPhone(phone)}
               </a>
             )}
           </div>

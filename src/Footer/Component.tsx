@@ -2,7 +2,7 @@ import { getCachedGlobal } from '@/utilities/getGlobals'
 import React from 'react'
 
 import { CMSLink } from '@/components/Link'
-import { phoneHref } from '@/utilities/contact'
+import { formatPhone, phoneHref } from '@/utilities/contact'
 import { getT } from '@/i18n/server'
 
 export async function Footer() {
@@ -30,7 +30,7 @@ export async function Footer() {
             {settings?.phone && (
               <li>
                 <a className="hover:text-white" href={phoneHref(settings.phone)}>
-                  {t.phone} {settings.phone}
+                  {t.phone} {formatPhone(settings.phone)}
                 </a>
               </li>
             )}
