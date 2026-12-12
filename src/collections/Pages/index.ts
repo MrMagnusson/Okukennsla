@@ -45,6 +45,7 @@ export const Pages: CollectionConfig<'pages'> = {
       type: 'text',
       label: 'Heiti síðu',
       required: true,
+      localized: true,
       admin: { description: 'Birtist í valmynd og vafraflipa. Forsíðan heitir „Forsíða“.' },
     },
     {

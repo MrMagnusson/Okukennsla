@@ -11,6 +11,9 @@ import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
+import { englishEnabled } from '@/utilities/englishEnabled'
+import { isLocale, type Locale } from '@/i18n/config'
+import { setLocale } from '@/i18n/server'
 
 export async function generateStaticParams() {
   try {
@@ -30,12 +33,22 @@ export async function generateStaticParams() {
   }
 }
 
-type Args = { params: Promise<{ slug?: string }> }
+type Args = { params: Promise<{ lang: string; slug?: string }> }
+
+/** Les tungumálið úr slóðinni. Enska síðan er aðeins til ef hún hefur verið virkjuð. */
+const resolveLocale = async (lang: string): Promise<Locale | null> => {
+  if (!isLocale(lang)) return null
+  if (lang === 'en' && !(await englishEnabled())) return null
+  setLocale(lang)
+  return lang
+}
 
 export default async function Page({ params }: Args) {
   const { isEnabled: draft } = await draftMode()
-  const { slug = 'home' } = await params
-  const page = await queryPageBySlug(decodeURIComponent(slug))
+  const { lang, slug = 'home' } = await params
+  const locale = await resolveLocale(lang)
+  if (!locale) notFound()
+  const page = await queryPageBySlug(decodeURIComponent(slug), locale)
 
   if (!page) {
     if (slug === 'home') return <EmptyHome />
@@ -52,16 +65,23 @@ export default async function Page({ params }: Args) {
 }
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
-  const { slug = 'home' } = await params
-  return generateMeta({ doc: await queryPageBySlug(decodeURIComponent(slug)) })
+  const { lang, slug = 'home' } = await params
+  const locale = await resolveLocale(lang)
+  if (!locale) return {}
+  return generateMeta({
+    doc: await queryPageBySlug(decodeURIComponent(slug), locale),
+    locale,
+    hasEnglish: await englishEnabled(),
+  })
 }
 
-const queryPageBySlug = cache(async (slug: string) => {
+const queryPageBySlug = cache(async (slug: string, locale: Locale) => {
   const { isEnabled: draft } = await draftMode()
   const payload = await getPayload({ config: configPromise })
   const result = await payload.find({
     collection: 'pages',
     draft,
+    locale,
     limit: 1,
     pagination: false,
     overrideAccess: draft,

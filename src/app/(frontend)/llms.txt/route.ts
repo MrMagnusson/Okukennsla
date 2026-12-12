@@ -67,7 +67,7 @@ const blockLines = (block: NonNullable<Page['layout']>[number]): string[] => {
 export async function GET() {
   const url = getServerSideURL()
   const [settings, payload] = await Promise.all([
-    getCachedGlobal('settings', 0)().catch(() => null),
+    getCachedGlobal('settings', 0, 'is')().catch(() => null),
     getPayload({ config: configPromise }),
   ])
   const { docs: pages } = await payload.find({

@@ -4,6 +4,9 @@ import { usePathname } from 'next/navigation'
 import React, { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
+import { localizePath, switchLocalePath, type Locale } from '@/i18n/config'
+import { getDictionary } from '@/i18n/dictionary'
+import { phoneHref } from '@/utilities/contact'
 import { cn } from '@/utilities/ui'
 
 export type NavItem = { href: string; label: string; newTab: boolean }
@@ -13,26 +16,70 @@ type Props = {
   tagline?: string
   items: NavItem[]
   cta: NavItem | null
+  locale: Locale
+  phone?: string
+  showLanguages: boolean
 }
+
+const LANGUAGES: { code: Locale; label: string; short: string }[] = [
+  { code: 'is', label: 'Íslenska', short: 'IS' },
+  { code: 'en', label: 'English', short: 'EN' },
+]
 
 const tabProps = (newTab: boolean) =>
   newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {}
 
-export const HeaderClient: React.FC<Props> = ({ name, tagline, items, cta }) => {
+export const HeaderClient: React.FC<Props> = ({
+  name,
+  tagline,
+  items,
+  cta,
+  locale,
+  phone,
+  showLanguages,
+}) => {
   const pathname = usePathname()
+  const t = getDictionary(locale)
+  const home = localizePath('/', locale)
   // Valmyndin er opin fyrir eina slóð; hún lokast sjálfkrafa þegar farið er á aðra síðu.
   const [openAt, setOpenAt] = useState<string | null>(null)
   const open = openAt === pathname
 
-  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
+  const isActive = (href: string) => (href === home ? pathname === home : pathname.startsWith(href))
 
   return (
     <header className="bg-white/95 backdrop-blur-sm border-b border-line/70 sticky top-0 z-30">
+      {showLanguages && (
+        <div className="bg-pine-deep text-white/80 text-[0.8rem]">
+          <div className="container flex items-center justify-between h-8">
+            <nav aria-label={t.language} className="flex items-center gap-1 -ml-2">
+              {LANGUAGES.map((lang) => (
+                <Link
+                  key={lang.code}
+                  href={switchLocalePath(pathname, lang.code)}
+                  hrefLang={lang.code}
+                  lang={lang.code}
+                  aria-current={lang.code === locale ? 'true' : undefined}
+                  className="px-2 py-1 rounded hover:text-white aria-[current=true]:text-white aria-[current=true]:font-semibold"
+                >
+                  <span className="sm:hidden">{lang.short}</span>
+                  <span className="hidden sm:inline">{lang.label}</span>
+                </Link>
+              ))}
+            </nav>
+            {phone && (
+              <a href={phoneHref(phone)} className="hover:text-white tabular-nums">
+                {t.phone} {phone}
+              </a>
+            )}
+          </div>
+        </div>
+      )}
       <div className="container flex items-center justify-between gap-6 h-[4.5rem]">
         <Link
-          href="/"
+          href={home}
           className="flex items-center gap-3 shrink-0"
-          aria-label={`${name} – forsíða`}
+          aria-label={`${name} – ${t.homeSuffix}`}
         >
           {/* Merki: tígulskilti, eins og aðalbrautarmerki */}
           <span aria-hidden className="grid place-items-center size-10 rounded-md bg-pine">
@@ -44,7 +91,7 @@ export const HeaderClient: React.FC<Props> = ({ name, tagline, items, cta }) => 
           </span>
         </Link>
 
-        <nav aria-label="Aðalvalmynd" className="hidden md:flex items-center gap-1">
+        <nav aria-label={t.mainNav} className="hidden md:flex items-center gap-1">
           {items.map((item) => (
             <Link
               key={item.href + item.label}
@@ -75,7 +122,7 @@ export const HeaderClient: React.FC<Props> = ({ name, tagline, items, cta }) => 
           aria-controls="farsimavalmynd"
           onClick={() => setOpenAt(open ? null : pathname)}
         >
-          <span className="sr-only">{open ? 'Loka valmynd' : 'Opna valmynd'}</span>
+          <span className="sr-only">{open ? t.closeMenu : t.openMenu}</span>
           <span aria-hidden className="flex flex-col gap-[5px] w-6">
             <span
               className={cn('h-0.5 bg-ink transition', open && 'translate-y-[7px] rotate-45')}
@@ -89,7 +136,7 @@ export const HeaderClient: React.FC<Props> = ({ name, tagline, items, cta }) => 
       </div>
 
       <div id="farsimavalmynd" hidden={!open} className="md:hidden border-t border-line/70 bg-white">
-        <nav aria-label="Valmynd" className="container py-4 flex flex-col">
+        <nav aria-label={t.menu} className="container py-4 flex flex-col">
           {items.map((item) => (
             <Link
               key={item.href + item.label}

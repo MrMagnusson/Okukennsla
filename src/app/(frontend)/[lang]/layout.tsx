@@ -2,17 +2,22 @@ import type { Metadata } from 'next'
 
 import { Instrument_Sans, Sora } from 'next/font/google'
 import { draftMode } from 'next/headers'
+import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
 import { StructuredData } from '@/components/StructuredData'
+import { isLocale, locales } from '@/i18n/config'
+import { LocaleProvider } from '@/i18n/client'
+import { getDictionary } from '@/i18n/dictionary'
+import { setLocale } from '@/i18n/server'
 import { cn } from '@/utilities/ui'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
-import './globals.css'
+import '../globals.css'
 
 const instrument = Instrument_Sans({
   subsets: ['latin', 'latin-ext'],
@@ -28,11 +33,21 @@ const sora = Sora({
   display: 'swap',
 })
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }))
+}
+
+type Props = { children: React.ReactNode; params: Promise<{ lang: string }> }
+
+export default async function RootLayout({ children, params }: Props) {
+  const { lang } = await params
+  if (!isLocale(lang)) notFound()
+  setLocale(lang)
+  const t = getDictionary(lang)
   const { isEnabled } = await draftMode()
 
   return (
-    <html className={cn(instrument.variable, sora.variable)} lang="is">
+    <html className={cn(instrument.variable, sora.variable)} lang={lang}>
       <head>
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
       </head>
@@ -41,13 +56,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           href="#efni"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-pine text-white px-4 py-2 rounded-md"
         >
-          Fara beint í efni
+          {t.skipToContent}
         </a>
-        <AdminBar adminBarProps={{ preview: isEnabled }} />
-        <Header />
-        <main id="efni">{children}</main>
-        <Footer />
-        <StructuredData />
+        <LocaleProvider locale={lang}>
+          <AdminBar adminBarProps={{ preview: isEnabled }} />
+          <Header />
+          <main id="efni">{children}</main>
+          <Footer />
+          <StructuredData />
+        </LocaleProvider>
       </body>
     </html>
   )

@@ -32,6 +32,15 @@ export default buildConfig({
       ],
     },
   },
+  // Efnið er á íslensku og ensku. Þar sem enska vantar birtist íslenskan.
+  localization: {
+    locales: [
+      { code: 'is', label: 'Íslenska' },
+      { code: 'en', label: 'English' },
+    ],
+    defaultLocale: 'is',
+    fallback: true,
+  },
   i18n: {
     supportedLanguages: { is },
     fallbackLanguage: 'is',

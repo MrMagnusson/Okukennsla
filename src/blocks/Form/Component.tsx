@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { fields } from './fields'
 import { HONEYPOT_FIELD } from './honeypot'
 import { getClientSideURL } from '@/utilities/getURL'
+import { useT } from '@/i18n/client'
 
 export const ContactForm: React.FC<{ form: FormType }> = ({ form }) => {
   const { id: formID, confirmationMessage, confirmationType, redirect, submitButtonLabel } = form
@@ -26,6 +27,7 @@ export const ContactForm: React.FC<{ form: FormType }> = ({ form }) => {
   const [hasSubmitted, setHasSubmitted] = useState(false)
   const [error, setError] = useState<string | undefined>()
   const router = useRouter()
+  const t = useT()
 
   const onSubmit = useCallback(
     async (data: Record<string, unknown>) => {
@@ -49,17 +51,17 @@ export const ContactForm: React.FC<{ form: FormType }> = ({ form }) => {
         })
         setIsLoading(false)
         if (req.status >= 400) {
-          setError('Ekki tókst að senda skilaboðin. Reyndu aftur eða hringdu.')
+          setError(t.formErrorServer)
           return
         }
         setHasSubmitted(true)
         if (confirmationType === 'redirect' && redirect?.url) router.push(redirect.url)
       } catch {
         setIsLoading(false)
-        setError('Ekki tókst að senda skilaboðin. Athugaðu nettenginguna og reyndu aftur.')
+        setError(t.formErrorNetwork)
       }
     },
-    [router, formID, redirect, confirmationType],
+    [router, formID, redirect, confirmationType, t],
   )
 
   if (hasSubmitted && confirmationType === 'message') {
@@ -68,7 +70,7 @@ export const ContactForm: React.FC<{ form: FormType }> = ({ form }) => {
         {confirmationMessage ? (
           <RichText data={confirmationMessage} enableGutter={false} />
         ) : (
-          <p className="text-lg font-semibold">Takk! Skilaboðin eru komin til mín.</p>
+          <p className="text-lg font-semibold">{t.formThanks}</p>
         )}
       </div>
     )
@@ -106,7 +108,7 @@ export const ContactForm: React.FC<{ form: FormType }> = ({ form }) => {
         </div>
         <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
           <label>
-            Vefsíða (ekki fylla út)
+            {t.formHoneypot}
             <input autoComplete="off" tabIndex={-1} type="text" {...register(HONEYPOT_FIELD)} />
           </label>
         </div>
@@ -116,7 +118,7 @@ export const ContactForm: React.FC<{ form: FormType }> = ({ form }) => {
           </p>
         )}
         <Button className="mt-8" disabled={isLoading} size="lg" type="submit" variant="ink">
-          {isLoading ? 'Sendi…' : submitButtonLabel || 'Senda'}
+          {isLoading ? t.formSending : submitButtonLabel || t.formSend}
         </Button>
       </form>
     </FormProvider>

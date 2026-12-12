@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { link } from '@/fields/link'
+import { localizeFields } from '@/fields/localize'
 import { revalidateGlobal } from '@/hooks/revalidateGlobal'
 
 export const Footer: GlobalConfig = {
@@ -8,7 +9,7 @@ export const Footer: GlobalConfig = {
   label: 'Fótur',
   admin: { group: 'Stillingar', description: 'Neðst á öllum síðum.' },
   access: { read: () => true },
-  fields: [
+  fields: localizeFields([
     {
       name: 'text',
       type: 'textarea',
@@ -24,6 +25,6 @@ export const Footer: GlobalConfig = {
       admin: { components: { RowLabel: '@/components/admin/RowLabel#LinkRowLabel' } },
       fields: [link()],
     },
-  ],
+  ]),
   hooks: { afterChange: [revalidateGlobal('footer')] },
 }

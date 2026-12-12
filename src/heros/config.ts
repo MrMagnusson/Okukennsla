@@ -1,8 +1,9 @@
 import type { Field } from 'payload'
 
 import { buttons } from '@/fields/linkGroup'
+import { localizeFields } from '@/fields/localize'
 
-export const hero: Field = {
+const heroField: Field = {
   name: 'hero',
   type: 'group',
   label: false,
@@ -50,3 +51,5 @@ export const hero: Field = {
     },
   ],
 }
+
+export const hero: Field = localizeFields([heroField])[0]

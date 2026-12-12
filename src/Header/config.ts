@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { link } from '@/fields/link'
+import { localizeFields } from '@/fields/localize'
 import { revalidateGlobal } from '@/hooks/revalidateGlobal'
 
 export const Header: GlobalConfig = {
@@ -8,7 +9,7 @@ export const Header: GlobalConfig = {
   label: 'Valmynd',
   admin: { group: 'Stillingar', description: 'Tenglarnir efst á öllum síðum.' },
   access: { read: () => true },
-  fields: [
+  fields: localizeFields([
     {
       name: 'navItems',
       type: 'array',
@@ -21,16 +22,16 @@ export const Header: GlobalConfig = {
     {
       name: 'showCta',
       type: 'checkbox',
-      label: 'Sýna gulan hnapp lengst til hægri (t.d. „Bóka tíma“)',
+      label: 'Sýna áberandi hnapp lengst til hægri (t.d. „Bóka tíma“)',
       defaultValue: true,
     },
     {
       name: 'cta',
       type: 'group',
-      label: 'Guli hnappurinn',
+      label: 'Áberandi hnappurinn',
       admin: { condition: (data) => Boolean(data?.showCta) },
       fields: [link()],
     },
-  ],
+  ]),
   hooks: { afterChange: [revalidateGlobal('header')] },
 }
