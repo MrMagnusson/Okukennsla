@@ -18,13 +18,16 @@ export const generateMeta = async ({ doc }: { doc: Partial<Page> | null }): Prom
   const description = doc?.meta?.description || undefined
   const ogImage = imageUrl(doc?.meta?.image)
 
+  const path = doc?.slug && doc.slug !== 'home' ? `/${doc.slug}` : '/'
+
   return {
     title,
     description,
+    alternates: { canonical: path },
     openGraph: mergeOpenGraph({
       title,
       description,
-      url: doc?.slug && doc.slug !== 'home' ? `/${doc.slug}` : '/',
+      url: path,
       ...(ogImage ? { images: [{ url: ogImage }] } : {}),
     }),
   }

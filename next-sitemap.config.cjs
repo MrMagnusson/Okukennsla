@@ -10,7 +10,22 @@ module.exports = {
   generateRobotsTxt: true,
   exclude: ['/pages-sitemap.xml', '/*'],
   robotsTxtOptions: {
-    policies: [{ userAgent: '*', disallow: ['/admin', '/next'] }],
+    policies: [
+      { userAgent: '*', allow: '/', disallow: ['/admin', '/next'] },
+      // Gervigreind má lesa vefinn svo hún geti mælt með honum (sjá líka /llms.txt).
+      ...[
+        'GPTBot',
+        'OAI-SearchBot',
+        'ChatGPT-User',
+        'ClaudeBot',
+        'Claude-SearchBot',
+        'Claude-User',
+        'PerplexityBot',
+        'Perplexity-User',
+        'Google-Extended',
+        'Applebot-Extended',
+      ].map((userAgent) => ({ userAgent, allow: '/', disallow: ['/admin', '/next'] })),
+    ],
     additionalSitemaps: [`${SITE_URL}/pages-sitemap.xml`],
   },
 }
