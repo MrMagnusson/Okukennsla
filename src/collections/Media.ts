@@ -1,41 +1,52 @@
 import type { CollectionConfig } from 'payload'
 
+import path from 'path'
+import { fileURLToPath } from 'url'
+
+import { anyone } from '../access/anyone'
+import { authenticated } from '../access/authenticated'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
 export const Media: CollectionConfig = {
   slug: 'media',
-  access: {
-    read: () => true,
+  labels: { singular: 'Mynd', plural: 'Myndir' },
+  folders: true,
+  admin: {
+    group: 'Vefurinn',
+    description:
+      'Allar myndir á vefnum. Þú getur líka hlaðið upp mynd beint þar sem hún á að birtast.',
   },
-  upload: {
-    staticDir: 'public/media',
-    imageSizes: [
-      {
-        name: 'thumbnail',
-        width: 400,
-        height: 300,
-        position: 'centre',
-      },
-      {
-        name: 'card',
-        width: 768,
-        height: 576,
-        position: 'centre',
-      },
-      {
-        name: 'hero',
-        width: 1920,
-        height: 1080,
-        position: 'centre',
-      },
-    ],
-    adminThumbnail: 'thumbnail',
-    mimeTypes: ['image/*'],
+  access: {
+    create: authenticated,
+    delete: authenticated,
+    read: anyone,
+    update: authenticated,
   },
   fields: [
     {
       name: 'alt',
       type: 'text',
+      label: 'Lýsing á mynd',
       required: true,
-      label: 'Alt-texti (lýsing fyrir sjónskertar)',
+      admin: {
+        description:
+          'Stutt lýsing fyrir blinda og leitarvélar, t.d. „Kristín við kennslubílinn í Hafnarfirði“.',
+      },
     },
   ],
+  upload: {
+    // Á Vercel eru myndir vistaðar í Vercel Blob (sjá plugins/index.ts). Þessi mappa er aðeins notuð í þróun.
+    staticDir: path.resolve(dirname, '../../public/media'),
+    adminThumbnail: 'thumbnail',
+    focalPoint: true,
+    mimeTypes: ['image/*'],
+    imageSizes: [
+      { name: 'thumbnail', width: 300 },
+      { name: 'medium', width: 900 },
+      { name: 'large', width: 1600 },
+      { name: 'og', width: 1200, height: 630, crop: 'center' },
+    ],
+  },
 }
