@@ -186,7 +186,16 @@ export interface Page {
         }[]
       | null;
     /**
-     * Best er að nota mynd í skammsniði (hærri en breiðari).
+     * T.d. „Ég sæki þig“. Hafðu þá stutta, 2–4 orð. Má vera autt.
+     */
+    highlights?:
+      | {
+          text?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Myndin fyllir efsta hlutann, hægra megin við textann. Smelltu á myndina í myndasafninu og veldu áherslupunkt (t.d. andlit eða bíl) svo hann haldist alltaf sýnilegur.
      */
     media?: (number | null) | Media;
   };
@@ -952,6 +961,12 @@ export interface PagesSelect<T extends boolean = true> {
                     url?: T;
                     label?: T;
                   };
+              id?: T;
+            };
+        highlights?:
+          | T
+          | {
+              text?: T;
               id?: T;
             };
         media?: T;
