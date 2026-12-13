@@ -240,7 +240,6 @@ export const seed = async (payload: Payload, req?: PayloadRequest): Promise<bool
           text: richText(
             '[Nokkrar línur um Kristínu: hvað hún hefur kennt lengi, hvernig hún nálgast kennsluna og hvað nemendur geta búist við.]',
           ),
-          quote: { text: '[Umsögn frá nemanda]', author: '[Nafn nemanda]' },
         },
         {
           blockType: 'faq',

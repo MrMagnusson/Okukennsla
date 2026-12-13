@@ -4,25 +4,31 @@ import type { Page } from '@/payload-types'
 
 import {
   AboutBlock,
+  CarsBlock,
   CtaBlock,
   FaqBlock,
+  FeatureBlock,
   MediaBlock,
   OptionsBlock,
   PriceListBlock,
   StepsBlock,
+  TestimonialsBlock,
   TextBlock,
 } from './Components'
 import { FormBlock } from './Form/Block'
 
 const components = {
   about: AboutBlock,
+  cars: CarsBlock,
   cta: CtaBlock,
   faq: FaqBlock,
+  feature: FeatureBlock,
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
   options: OptionsBlock,
   priceList: PriceListBlock,
   steps: StepsBlock,
+  testimonials: TestimonialsBlock,
   text: TextBlock,
 }
 
