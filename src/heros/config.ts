@@ -40,12 +40,25 @@ const heroField: Field = {
     },
     buttons({ admin: { condition: (_: unknown, s: { type?: string }) => s?.type !== 'none' } }),
     {
+      name: 'highlights',
+      type: 'array',
+      label: 'Stuttir punktar undir hnöppunum',
+      labels: { singular: 'Punktur', plural: 'Punktar' },
+      maxRows: 4,
+      admin: {
+        description: 'T.d. „Ég sæki þig“. Hafðu þá stutta, 2–4 orð. Má vera autt.',
+        condition: (_, s) => s?.type === 'image',
+      },
+      fields: [{ name: 'text', type: 'text', label: 'Texti', required: true }],
+    },
+    {
       name: 'media',
       type: 'upload',
       label: 'Mynd',
       relationTo: 'media',
       admin: {
-        description: 'Best er að nota mynd í skammsniði (hærri en breiðari).',
+        description:
+          'Myndin fyllir efsta hlutann, hægra megin við textann. Smelltu á myndina í myndasafninu og veldu áherslupunkt (t.d. andlit eða bíl) svo hann haldist alltaf sýnilegur.',
         condition: (_, s) => s?.type === 'image',
       },
     },
