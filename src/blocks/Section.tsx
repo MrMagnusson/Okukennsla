@@ -17,7 +17,9 @@ const tones = {
 
 export const Section: React.FC<Props> = ({ children, tone = 'canvas', className, id }) => (
   <section id={id} className={cn(tones[tone], 'py-16 md:py-24', className)}>
-    <div className="container">{children}</div>
+    <div className="container" data-reveal>
+      {children}
+    </div>
   </section>
 )
 

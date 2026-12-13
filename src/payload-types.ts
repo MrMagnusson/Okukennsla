@@ -207,7 +207,10 @@ export interface Page {
         | StepsBlock
         | OptionsBlock
         | PriceListBlock
+        | CarsBlock
+        | FeatureBlock
         | AboutBlock
+        | TestimonialsBlock
         | FaqBlock
         | CtaBlock
         | TextBlock
@@ -245,6 +248,10 @@ export interface Media {
    * Stutt lýsing fyrir blinda og leitarvélar, t.d. „Kristín við kennslubílinn í Hafnarfirði“.
    */
   alt: string;
+  /**
+   * Aðeins ef leyfi myndarinnar krefst þess, t.d. „Mynd: Jón Jónsson, CC BY-SA 4.0“. Birtist smátt á myndinni.
+   */
+  credit?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
   folder?: (number | null) | FolderInterface;
@@ -334,6 +341,10 @@ export interface StepsBlock {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Birtist neðst þegar bíllinn hefur keyrt alla leiðina niður. Skildu eftir autt til að sleppa því.
+   */
+  finish?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'steps';
@@ -355,6 +366,11 @@ export interface OptionsBlock {
         kicker?: string | null;
         title?: string | null;
         text?: string | null;
+        icon?: ('none' | 'manual' | 'automatic') | null;
+        /**
+         * T.d. „þú vilt geta keyrt hvaða bíl sem er.“ Má vera autt.
+         */
+        fit?: string | null;
         enableLink?: boolean | null;
         link?: {
           type?: ('reference' | 'custom') | null;
@@ -430,6 +446,62 @@ export interface PriceListBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarsBlock".
+ */
+export interface CarsBlock {
+  kicker?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Ef bílarnir eru fleiri en einn getur fólk valið á milli þeirra með hnöppum. Sá fyrsti sést fyrst.
+   */
+  cars?:
+    | {
+        /**
+         * T.d. „Sjálfskiptur“
+         */
+        label?: string | null;
+        /**
+         * T.d. „Xpeng G6“
+         */
+        name?: string | null;
+        media?: (number | null) | Media;
+        text?: string | null;
+        points?:
+          | {
+              text?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cars';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeatureBlock".
+ */
+export interface FeatureBlock {
+  kicker?: string | null;
+  heading?: string | null;
+  text?: string | null;
+  points?:
+    | {
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  media?: (number | null) | Media;
+  imageSide?: ('right' | 'left') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'feature';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "AboutBlock".
  */
 export interface AboutBlock {
@@ -454,19 +526,43 @@ export interface AboutBlock {
     [k: string]: unknown;
   } | null;
   /**
-   * Birtist í hring við nafnið, svo nemendur viti hver kemur á bílnum. Best er mynd þar sem andlitið er í miðjunni.
+   * Birtist stór við hliðina á textanum. Veldu áherslupunkt á andlitið í myndasafninu.
    */
   media?: (number | null) | Media;
   /**
-   * Skildu eftir autt ef engin umsögn á að birtast.
+   * T.d. „12 ár“ og „í kennslu“. Birtast í röð undir textanum.
    */
-  quote?: {
-    text?: string | null;
-    author?: string | null;
-  };
+  facts?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'about';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsBlock".
+ */
+export interface TestimonialsBlock {
+  heading?: string | null;
+  items?:
+    | {
+        text?: string | null;
+        author?: string | null;
+        /**
+         * T.d. „Stóðst prófið 2026“
+         */
+        detail?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'testimonials';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -977,7 +1073,10 @@ export interface PagesSelect<T extends boolean = true> {
         steps?: T | StepsBlockSelect<T>;
         options?: T | OptionsBlockSelect<T>;
         priceList?: T | PriceListBlockSelect<T>;
+        cars?: T | CarsBlockSelect<T>;
+        feature?: T | FeatureBlockSelect<T>;
         about?: T | AboutBlockSelect<T>;
+        testimonials?: T | TestimonialsBlockSelect<T>;
         faq?: T | FaqBlockSelect<T>;
         cta?: T | CtaBlockSelect<T>;
         text?: T | TextBlockSelect<T>;
@@ -1012,6 +1111,7 @@ export interface StepsBlockSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  finish?: T;
   id?: T;
   blockName?: T;
 }
@@ -1027,6 +1127,8 @@ export interface OptionsBlockSelect<T extends boolean = true> {
         kicker?: T;
         title?: T;
         text?: T;
+        icon?: T;
+        fit?: T;
         enableLink?: T;
         link?:
           | T
@@ -1079,6 +1181,51 @@ export interface PriceListBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarsBlock_select".
+ */
+export interface CarsBlockSelect<T extends boolean = true> {
+  kicker?: T;
+  heading?: T;
+  intro?: T;
+  cars?:
+    | T
+    | {
+        label?: T;
+        name?: T;
+        media?: T;
+        text?: T;
+        points?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeatureBlock_select".
+ */
+export interface FeatureBlockSelect<T extends boolean = true> {
+  kicker?: T;
+  heading?: T;
+  text?: T;
+  points?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  media?: T;
+  imageSide?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "AboutBlock_select".
  */
 export interface AboutBlockSelect<T extends boolean = true> {
@@ -1086,11 +1233,29 @@ export interface AboutBlockSelect<T extends boolean = true> {
   heading?: T;
   text?: T;
   media?: T;
-  quote?:
+  facts?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsBlock_select".
+ */
+export interface TestimonialsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  items?:
     | T
     | {
         text?: T;
         author?: T;
+        detail?: T;
+        id?: T;
       };
   id?: T;
   blockName?: T;
@@ -1173,6 +1338,7 @@ export interface FormBlockSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  credit?: T;
   prefix?: T;
   _objectKey?: T;
   folder?: T;

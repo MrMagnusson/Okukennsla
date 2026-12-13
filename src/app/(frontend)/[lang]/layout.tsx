@@ -8,6 +8,7 @@ import React from 'react'
 import { AdminBar } from '@/components/AdminBar'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
+import { RevealOnScroll } from '@/components/Reveal'
 import { StructuredData } from '@/components/StructuredData'
 import { isLocale, locales } from '@/i18n/config'
 import { LocaleProvider } from '@/i18n/client'
@@ -50,6 +51,10 @@ export default async function RootLayout({ children, params }: Props) {
     <html className={cn(instrument.variable, sora.variable)} lang={lang}>
       <head>
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        {/* Án JavaScript birtast kaflar strax (sjá components/Reveal) */}
+        <noscript>
+          <style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
       </head>
       <body>
         <a
@@ -64,6 +69,7 @@ export default async function RootLayout({ children, params }: Props) {
           <main id="efni">{children}</main>
           <Footer />
           <StructuredData />
+          <RevealOnScroll />
         </LocaleProvider>
       </body>
     </html>

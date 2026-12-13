@@ -2,12 +2,15 @@ import React from 'react'
 
 import type {
   AboutBlock as AboutProps,
+  CarsBlock as CarsProps,
   CtaBlock as CtaProps,
   FaqBlock as FaqProps,
+  FeatureBlock as FeatureProps,
   MediaBlock as MediaProps,
   OptionsBlock as OptionsProps,
   PriceListBlock as PriceListProps,
   StepsBlock as StepsProps,
+  TestimonialsBlock as TestimonialsProps,
   TextBlock as TextProps,
 } from '@/payload-types'
 
@@ -23,30 +26,18 @@ import { businessId, formatPrice, parsePrice, real } from '@/utilities/seo'
 import { cn } from '@/utilities/ui'
 
 import { Section, SectionHeading } from './Section'
+import { CarSwitch } from './CarSwitch'
+import { StepsRoad } from './StepsRoad'
 
 const card = 'bg-white rounded-lg border border-line/70 shadow-soft'
 const kickerClass = 'text-sm font-semibold text-clay'
 
-/* ---------- Skref: tímalína eftir miðlínu vegar ---------- */
-export const StepsBlock: React.FC<StepsProps> = ({ heading, intro, items }) => (
+/* ---------- Skref: vegur sem teiknast og bíll sem keyrir niður hann þegar skrollað er ---------- */
+export const StepsBlock: React.FC<StepsProps> = ({ heading, intro, items, finish }) => (
   <Section tone="white">
     <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-      <SectionHeading heading={heading} intro={intro} className="lg:sticky lg:top-10 self-start" />
-      <ol className="relative">
-        <span aria-hidden className="absolute left-[15px] top-4 bottom-4 w-[3px] road-dash" />
-        {(items || []).map((item, i) => (
-          <li key={item.id || i} className="relative pl-16 pb-10 last:pb-0">
-            <span
-              aria-hidden
-              className="absolute left-0 top-0.5 grid place-items-center size-[33px] bg-pine text-white text-sm font-semibold font-display rounded-md ring-4 ring-white"
-            >
-              {i + 1}
-            </span>
-            <h3 className="text-xl md:text-2xl">{item.title}</h3>
-            {item.text && <p className="mt-2 text-muted max-w-xl">{item.text}</p>}
-          </li>
-        ))}
-      </ol>
+      <SectionHeading heading={heading} intro={intro} className="lg:sticky lg:top-28 self-start" />
+      <StepsRoad items={items || []} finish={finish} />
     </div>
   </Section>
 )
@@ -60,21 +51,78 @@ export const OptionsBlock: React.FC<OptionsProps> = ({ heading, items }) => (
     >
       {(items || []).map((item, i) => (
         <div key={item.id || i} className={cn(card, 'p-7 md:p-9 flex flex-col')}>
-          {item.kicker && <p className={kickerClass}>{item.kicker}</p>}
-          <h3 className="mt-2 text-2xl md:text-[1.75rem]">{item.title}</h3>
+          <div className="flex items-start justify-between gap-6">
+            <div>
+              {item.kicker && <p className={kickerClass}>{item.kicker}</p>}
+              <h3 className="mt-2 text-2xl md:text-[1.75rem]">{item.title}</h3>
+            </div>
+            {item.icon === 'manual' && <GearShift />}
+            {item.icon === 'automatic' && <AutoShift />}
+          </div>
           {item.text && <p className="mt-4 text-ink-soft whitespace-pre-line">{item.text}</p>}
+          {item.fit && (
+            <p className="mt-5 rounded-md bg-sage px-4 py-3 text-ink-soft">
+              <span className="font-semibold text-pine">{getT().goodFitIf}</span> {item.fit}
+            </p>
+          )}
           {item.enableLink && item.link && (
             <CMSLink
               {...item.link}
               appearance="link"
               size="clear"
-              className="mt-6 self-start text-base"
+              className="mt-auto pt-6 self-start text-base"
             />
           )}
         </div>
       ))}
     </div>
   </Section>
+)
+
+/** H-mynstur beinskiptingar: gírstöngin í þriðja gír. */
+const GearShift = () => (
+  <svg aria-hidden width="64" height="64" viewBox="0 0 64 64" fill="none" className="shrink-0">
+    <rect width="64" height="64" rx="12" fill="var(--color-sage)" />
+    <path
+      d="M18 16v32M32 16v32M46 16v32M18 32h28"
+      stroke="var(--color-pine)"
+      strokeOpacity=".35"
+      strokeWidth="3"
+      strokeLinecap="round"
+    />
+    {[18, 32, 46].flatMap((x) =>
+      [16, 48].map((y) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="3" fill="var(--color-pine)" fillOpacity=".35" />
+      )),
+    )}
+    <path d="M32 32V16" stroke="var(--color-pine)" strokeWidth="3" strokeLinecap="round" />
+    <circle cx="32" cy="16" r="6" fill="var(--color-coral)" />
+  </svg>
+)
+
+/** Sjálfskipting: P R N D, í akstursstöðu. */
+const AutoShift = () => (
+  <svg aria-hidden width="64" height="64" viewBox="0 0 64 64" fill="none" className="shrink-0">
+    <rect width="64" height="64" rx="12" fill="var(--color-sage)" />
+    {['P', 'R', 'N', 'D'].map((l, i) => (
+      <text
+        key={l}
+        x="24"
+        y={17 + i * 11}
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fontFamily="var(--font-sora), sans-serif"
+        fontSize="10"
+        fontWeight="700"
+        fill={l === 'D' ? 'var(--color-clay)' : 'var(--color-pine)'}
+        fillOpacity={l === 'D' ? 1 : 0.4}
+      >
+        {l}
+      </text>
+    ))}
+    <rect x="36" y="11" width="4" height="40" rx="2" fill="var(--color-pine)" fillOpacity=".15" />
+    <rect x="33" y="44" width="10" height="7" rx="3.5" fill="var(--color-coral)" />
+  </svg>
 )
 
 /* ---------- Verðskrá: einföld verðtafla ---------- */
@@ -156,36 +204,202 @@ export const PriceListBlock: React.FC<PriceListProps> = ({
   )
 }
 
-/* ---------- Um kennarann: andlitsmynd við nafnið ---------- */
-export const AboutBlock: React.FC<AboutProps> = ({ kicker, heading, text, media, quote }) => {
+/* ---------- Um kennarann: stór mynd, texti og nokkrar staðreyndir ---------- */
+export const AboutBlock: React.FC<AboutProps> = ({ kicker, heading, text, media, facts }) => {
   const hasImage = media && typeof media === 'object'
+  const titles = (
+    <div>
+      {kicker && <p className={kickerClass}>{kicker}</p>}
+      <h2 className="mt-1 text-3xl md:text-[2.5rem]">{heading}</h2>
+    </div>
+  )
   return (
     <Section tone="white">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-        <div className="flex items-center gap-5 md:gap-6 self-start">
-          {hasImage && (
-            <div className="relative size-24 md:size-32 shrink-0 overflow-hidden rounded-full bg-sage ring-4 ring-white shadow-soft outline outline-1 outline-line">
-              <Media fill resource={media} imgClassName="object-cover" size="128px" />
+      <div
+        className={cn(
+          'grid gap-10 lg:gap-20',
+          hasImage ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center' : '',
+        )}
+      >
+        {hasImage ? (
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-sage shadow-[0_30px_60px_-30px_rgb(0_48_29/0.45)]">
+              <Media
+                fill
+                resource={media}
+                imgClassName="object-cover"
+                size="(min-width: 1024px) 40vw, 90vw"
+              />
             </div>
-          )}
-          <div>
-            {kicker && <p className={kickerClass}>{kicker}</p>}
-            <h2 className="mt-1 text-3xl md:text-[2.5rem]">{heading}</h2>
+            {/* Lítill vegarbútur sem skraut við hornið */}
+            <span
+              aria-hidden
+              className="absolute -bottom-3 left-8 right-8 h-[6px] rounded-full road-dash-x opacity-80"
+            />
           </div>
-        </div>
+        ) : null}
         <div className="max-w-2xl">
-          {text && <RichText data={text} enableGutter={false} className="prose-lg" />}
-          {quote?.text && (
-            <figure className="mt-10 rounded-lg bg-sage p-6 md:p-7">
-              <blockquote className="text-lg md:text-xl font-medium text-ink whitespace-pre-line">
-                {getT().quoteOpen}
-                {quote.text}
-                {getT().quoteClose}
-              </blockquote>
-              {quote.author && (
-                <figcaption className="mt-3 text-muted">— {quote.author}</figcaption>
+          {titles}
+          {text && <RichText data={text} enableGutter={false} className="mt-6 prose-lg" />}
+          {(facts || []).length > 0 && (
+            <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line/70 pt-8 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
+              {(facts || []).map((f, i) => (
+                <div key={f.id || i}>
+                  <dt className="sr-only">{f.label}</dt>
+                  <dd className="font-display text-2xl md:text-3xl font-semibold text-pine">
+                    {f.value}
+                  </dd>
+                  <dd className="mt-1 text-muted">{f.label}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+/* ---------- Umsagnir nemenda ---------- */
+export const TestimonialsBlock: React.FC<TestimonialsProps> = ({ heading, items }) => {
+  const t = getT()
+  const list = (items || []).filter((item) => item.text)
+  if (!list.length) return null
+  return (
+    <Section tone="sage">
+      <SectionHeading heading={heading} className="mb-10" />
+      <div
+        className={cn(
+          'grid gap-6',
+          list.length === 1
+            ? 'max-w-2xl'
+            : list.length === 2
+              ? 'md:grid-cols-2'
+              : 'md:grid-cols-2 lg:grid-cols-3',
+        )}
+      >
+        {list.map((item, i) => (
+          <figure key={item.id || i} className={cn(card, 'flex flex-col p-7')}>
+            <span aria-hidden className="font-display text-5xl leading-none text-coral">
+              {t.quoteOpen}
+            </span>
+            <blockquote className="mt-2 text-lg text-ink whitespace-pre-line">
+              {item.text}
+            </blockquote>
+            {(item.author || item.detail) && (
+              <figcaption className="mt-auto pt-6">
+                {item.author && <span className="block font-semibold">{item.author}</span>}
+                {item.detail && <span className="block text-sm text-muted">{item.detail}</span>}
+              </figcaption>
+            )}
+          </figure>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+/* ---------- Kennslubílarnir: hnappar skipta á milli bíla ---------- */
+export const CarsBlock: React.FC<CarsProps> = ({ kicker, heading, intro, cars }) => {
+  const list = (cars || []).filter((car) => car.name)
+  if (!list.length) return null
+  return (
+    <Section tone="sage">
+      <div className="mb-10 max-w-2xl">
+        {kicker && <p className={kickerClass}>{kicker}</p>}
+        {heading && <h2 className="mt-1 text-3xl md:text-[2.5rem]">{heading}</h2>}
+        {intro && <p className="mt-4 text-lg text-muted">{intro}</p>}
+      </div>
+      <CarSwitch
+        cars={list.map((car, i) => ({
+          key: car.id || String(i),
+          label: car.label || car.name || '',
+          image:
+            car.media && typeof car.media === 'object' ? (
+              <>
+                <Media
+                  fill
+                  resource={car.media}
+                  imgClassName="object-cover"
+                  size="(min-width: 1024px) 50vw, 100vw"
+                />
+                {car.media.credit && (
+                  <small className="absolute right-2 bottom-2 rounded bg-black/45 px-1.5 py-0.5 text-[0.68rem] leading-tight text-white/85">
+                    {car.media.credit}
+                  </small>
+                )}
+              </>
+            ) : null,
+          body: (
+            <>
+              <h3 className="text-2xl md:text-[2rem]">{car.name}</h3>
+              {car.text && (
+                <p className="mt-4 text-lg text-ink-soft whitespace-pre-line">{car.text}</p>
               )}
-            </figure>
+              {(car.points || []).length > 0 && (
+                <ul className="mt-6 space-y-3">
+                  {(car.points || []).map((p, j) => (
+                    <li key={p.id || j} className="flex items-start gap-3">
+                      <span
+                        aria-hidden
+                        className="mt-2 block size-2 shrink-0 rotate-45 rounded-[2px] bg-coral"
+                      />
+                      {p.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ),
+        }))}
+      />
+    </Section>
+  )
+}
+
+/* ---------- Mynd og texti (t.d. kennslubíllinn) ---------- */
+export const FeatureBlock: React.FC<FeatureProps> = ({
+  kicker,
+  heading,
+  text,
+  points,
+  media,
+  imageSide,
+}) => {
+  const hasImage = media && typeof media === 'object'
+  return (
+    <Section tone="sage">
+      <div className={cn('grid gap-10 lg:gap-20 lg:items-center', hasImage && 'lg:grid-cols-2')}>
+        {hasImage && (
+          <div
+            className={cn('relative', imageSide === 'left' ? 'lg:order-first' : 'lg:order-last')}
+          >
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-sage shadow-[0_30px_60px_-30px_rgb(0_48_29/0.45)]">
+              <Media
+                fill
+                resource={media}
+                imgClassName="object-cover"
+                size="(min-width: 1024px) 50vw, 100vw"
+              />
+            </div>
+          </div>
+        )}
+        <div className="max-w-xl">
+          {kicker && <p className={kickerClass}>{kicker}</p>}
+          <h2 className="mt-1 text-3xl md:text-[2.5rem]">{heading}</h2>
+          {text && <p className="mt-5 text-lg text-ink-soft whitespace-pre-line">{text}</p>}
+          {(points || []).length > 0 && (
+            <ul className="mt-7 space-y-3">
+              {(points || []).map((p, i) => (
+                <li key={p.id || i} className="flex items-start gap-3">
+                  <span
+                    aria-hidden
+                    className="mt-2 block size-2 shrink-0 rotate-45 rounded-[2px] bg-coral"
+                  />
+                  {p.text}
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </div>

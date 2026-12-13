@@ -51,6 +51,16 @@ export const StepsBlock: Block = {
         { name: 'text', type: 'textarea', label: 'Lýsing', admin: { rows: 2 } },
       ],
     },
+    {
+      name: 'finish',
+      type: 'text',
+      label: 'Endamark',
+      defaultValue: 'Ökuskírteinið í höfn',
+      admin: {
+        description:
+          'Birtist neðst þegar bíllinn hefur keyrt alla leiðina niður. Skildu eftir autt til að sleppa því.',
+      },
+    },
   ],
 }
 
@@ -78,6 +88,26 @@ export const OptionsBlock: Block = {
         },
         { name: 'title', type: 'text', label: 'Fyrirsögn', required: true },
         { name: 'text', type: 'textarea', label: 'Texti', admin: { rows: 3 } },
+        {
+          name: 'icon',
+          type: 'select',
+          label: 'Teikning',
+          defaultValue: 'none',
+          options: [
+            { label: 'Engin', value: 'none' },
+            { label: 'Gírstöng (beinskipt)', value: 'manual' },
+            { label: 'P R N D (sjálfskipt)', value: 'automatic' },
+          ],
+        },
+        {
+          name: 'fit',
+          type: 'textarea',
+          label: 'Hentar vel ef…',
+          admin: {
+            rows: 2,
+            description: 'T.d. „þú vilt geta keyrt hvaða bíl sem er.“ Má vera autt.',
+          },
+        },
         { name: 'enableLink', type: 'checkbox', label: 'Sýna tengil' },
         link({ overrides: { admin: { condition: (_, s) => Boolean(s?.enableLink) } } }),
       ],
@@ -110,7 +140,10 @@ export const PriceListBlock: Block = {
               type: 'text',
               label: 'Verð',
               required: true,
-              admin: { width: '25%', description: 'T.d. „14500 kr.“ Þúsundapunktur bætist við sjálfkrafa.' },
+              admin: {
+                width: '25%',
+                description: 'T.d. „14500 kr.“ Þúsundapunktur bætist við sjálfkrafa.',
+              },
             },
             {
               name: 'unit',
@@ -155,17 +188,36 @@ export const AboutBlock: Block = {
       label: 'Andlitsmynd',
       admin: {
         description:
-          'Birtist í hring við nafnið, svo nemendur viti hver kemur á bílnum. Best er mynd þar sem andlitið er í miðjunni.',
+          'Birtist stór við hliðina á textanum. Veldu áherslupunkt á andlitið í myndasafninu.',
       },
     },
     {
-      name: 'quote',
-      type: 'group',
-      label: 'Umsögn (valkvætt)',
-      admin: { description: 'Skildu eftir autt ef engin umsögn á að birtast.' },
+      name: 'facts',
+      type: 'array',
+      label: 'Staðreyndir',
+      labels: { singular: 'Staðreynd', plural: 'Staðreyndir' },
+      maxRows: 4,
+      admin: { description: 'T.d. „12 ár“ og „í kennslu“. Birtast í röð undir textanum.' },
       fields: [
-        { name: 'text', type: 'textarea', label: 'Umsögn', admin: { rows: 3 } },
-        { name: 'author', type: 'text', label: 'Frá hverjum?' },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'value',
+              type: 'text',
+              label: 'Tala eða stutt orð',
+              required: true,
+              admin: { width: '40%' },
+            },
+            {
+              name: 'label',
+              type: 'text',
+              label: 'Skýring',
+              required: true,
+              admin: { width: '60%' },
+            },
+          ],
+        },
       ],
     },
   ],
@@ -188,6 +240,132 @@ export const FaqBlock: Block = {
       fields: [
         { name: 'question', type: 'text', label: 'Spurning', required: true },
         { name: 'answer', type: 'textarea', label: 'Svar', required: true, admin: { rows: 3 } },
+      ],
+    },
+  ],
+}
+
+export const TestimonialsBlock: Block = {
+  slug: 'testimonials',
+  interfaceName: 'TestimonialsBlock',
+  labels: { singular: 'Umsagnir', plural: 'Umsagnir' },
+  admin: { group: 'Efni' },
+  fields: [
+    heading('Það sem nemendur segja'),
+    {
+      name: 'items',
+      type: 'array',
+      label: 'Umsagnir',
+      labels: { singular: 'Umsögn', plural: 'Umsagnir' },
+      minRows: 1,
+      maxRows: 6,
+      fields: [
+        { name: 'text', type: 'textarea', label: 'Umsögn', required: true, admin: { rows: 3 } },
+        {
+          type: 'row',
+          fields: [
+            { name: 'author', type: 'text', label: 'Frá hverjum?', admin: { width: '50%' } },
+            {
+              name: 'detail',
+              type: 'text',
+              label: 'Nánar',
+              admin: { width: '50%', description: 'T.d. „Stóðst prófið 2026“' },
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
+
+export const FeatureBlock: Block = {
+  slug: 'feature',
+  interfaceName: 'FeatureBlock',
+  labels: { singular: 'Mynd og texti', plural: 'Mynd og texti' },
+  admin: { group: 'Efni' },
+  fields: [
+    { name: 'kicker', type: 'text', label: 'Lítill texti fyrir ofan' },
+    { ...heading(), required: true },
+    { name: 'text', type: 'textarea', label: 'Texti', admin: { rows: 3 } },
+    {
+      name: 'points',
+      type: 'array',
+      label: 'Punktar',
+      labels: { singular: 'Punktur', plural: 'Punktar' },
+      maxRows: 6,
+      fields: [{ name: 'text', type: 'text', label: 'Texti', required: true }],
+    },
+    { name: 'media', type: 'upload', relationTo: 'media', label: 'Mynd' },
+    {
+      name: 'imageSide',
+      type: 'radio',
+      label: 'Mynd',
+      defaultValue: 'right',
+      admin: { layout: 'horizontal' },
+      options: [
+        { label: 'Hægra megin', value: 'right' },
+        { label: 'Vinstra megin', value: 'left' },
+      ],
+    },
+  ],
+}
+
+export const CarsBlock: Block = {
+  slug: 'cars',
+  interfaceName: 'CarsBlock',
+  labels: { singular: 'Bílarnir', plural: 'Bílarnir' },
+  admin: { group: 'Efni' },
+  fields: [
+    {
+      name: 'kicker',
+      type: 'text',
+      label: 'Lítill texti fyrir ofan',
+      defaultValue: 'Kennslubílarnir',
+    },
+    heading('Bílarnir sem þú lærir á'),
+    intro,
+    {
+      name: 'cars',
+      type: 'array',
+      label: 'Bílar',
+      labels: { singular: 'Bíll', plural: 'Bílar' },
+      minRows: 1,
+      maxRows: 3,
+      admin: {
+        description:
+          'Ef bílarnir eru fleiri en einn getur fólk valið á milli þeirra með hnöppum. Sá fyrsti sést fyrst.',
+        components: { RowLabel: '@/components/admin/RowLabel#NameRowLabel' },
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'label',
+              type: 'text',
+              label: 'Hnappur',
+              required: true,
+              admin: { width: '40%', description: 'T.d. „Sjálfskiptur“' },
+            },
+            {
+              name: 'name',
+              type: 'text',
+              label: 'Heiti bílsins',
+              required: true,
+              admin: { width: '60%', description: 'T.d. „Xpeng G6“' },
+            },
+          ],
+        },
+        { name: 'media', type: 'upload', relationTo: 'media', label: 'Mynd' },
+        { name: 'text', type: 'textarea', label: 'Texti', admin: { rows: 3 } },
+        {
+          name: 'points',
+          type: 'array',
+          label: 'Punktar',
+          labels: { singular: 'Punktur', plural: 'Punktar' },
+          maxRows: 6,
+          fields: [{ name: 'text', type: 'text', label: 'Texti', required: true }],
+        },
       ],
     },
   ],
@@ -260,7 +438,10 @@ export const pageBlocks: Block[] = [
   StepsBlock,
   OptionsBlock,
   PriceListBlock,
+  CarsBlock,
+  FeatureBlock,
   AboutBlock,
+  TestimonialsBlock,
   FaqBlock,
   CtaBlock,
   TextBlock,

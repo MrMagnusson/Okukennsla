@@ -35,6 +35,15 @@ export const Media: CollectionConfig = {
           'Stutt lýsing fyrir blinda og leitarvélar, t.d. „Kristín við kennslubílinn í Hafnarfirði“.',
       },
     },
+    {
+      name: 'credit',
+      type: 'text',
+      label: 'Höfundur myndar',
+      admin: {
+        description:
+          'Aðeins ef leyfi myndarinnar krefst þess, t.d. „Mynd: Jón Jónsson, CC BY-SA 4.0“. Birtist smátt á myndinni.',
+      },
+    },
   ],
   upload: {
     // Á Vercel eru myndir vistaðar í Vercel Blob (sjá plugins/index.ts). Þessi mappa er aðeins notuð í þróun.
