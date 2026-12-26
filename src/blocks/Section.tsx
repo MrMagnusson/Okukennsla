@@ -3,20 +3,19 @@ import React from 'react'
 
 type Props = {
   children: React.ReactNode
-  tone?: 'canvas' | 'white' | 'sage' | 'pine'
+  tone?: 'canvas' | 'stone' | 'pine'
   className?: string
   id?: string
 }
 
 const tones = {
   canvas: 'bg-canvas',
-  white: 'bg-white',
-  sage: 'bg-sage',
+  stone: 'bg-stone',
   pine: 'bg-pine text-white',
 }
 
 export const Section: React.FC<Props> = ({ children, tone = 'canvas', className, id }) => (
-  <section id={id} className={cn(tones[tone], 'py-16 md:py-24', className)}>
+  <section id={id} className={cn(tones[tone], 'py-14 md:py-20', className)}>
     <div className="container" data-reveal>
       {children}
     </div>

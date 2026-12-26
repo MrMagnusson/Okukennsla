@@ -72,7 +72,7 @@ export const StepsRoad: React.FC<{ items: Item[]; finish?: string | null }> = ({
       {/* Vegurinn: ljós slóð undir, dökkur vegur með miðlínu teiknast yfir hana */}
       <span
         aria-hidden
-        className="absolute left-[10px] top-4 bottom-4 w-[13px] rounded-full bg-sage"
+        className="absolute left-[10px] top-4 bottom-4 w-[13px] rounded-full bg-line"
       />
       <span
         aria-hidden
@@ -123,7 +123,7 @@ const Step: React.FC<{
       data-step
       aria-hidden
       className={cn(
-        'absolute left-0 top-0.5 z-20 grid place-items-center size-[33px] rounded-md text-sm font-semibold font-display ring-4 ring-white transition-all duration-500',
+        'absolute left-0 top-0.5 z-20 grid place-items-center size-[33px] rounded-md text-sm font-semibold font-display ring-4 ring-canvas transition-all duration-500',
         active
           ? finish
             ? 'bg-coral text-white scale-110'

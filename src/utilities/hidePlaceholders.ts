@@ -57,6 +57,11 @@ const cleanBlock = (block: Block): Block | null => {
         ...block,
         intro: clean(block.intro),
         note: clean(block.note),
+        calculator: block.calculator && {
+          ...block.calculator,
+          heading: clean(block.calculator.heading),
+          prepayTerms: clean(block.calculator.prepayTerms),
+        },
         items: (block.items || [])
           .filter((item) => !isPlaceholder(item.name))
           .map((item) => ({

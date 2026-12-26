@@ -27,6 +27,7 @@ import { cn } from '@/utilities/ui'
 
 import { Section, SectionHeading } from './Section'
 import { CarSwitch } from './CarSwitch'
+import { PriceCalculator } from './PriceCalculator'
 import { StepsRoad } from './StepsRoad'
 
 const card = 'bg-white rounded-lg border border-line/70 shadow-soft'
@@ -34,7 +35,7 @@ const kickerClass = 'text-sm font-semibold text-clay'
 
 /* ---------- Skref: vegur sem teiknast og bíll sem keyrir niður hann þegar skrollað er ---------- */
 export const StepsBlock: React.FC<StepsProps> = ({ heading, intro, items, finish }) => (
-  <Section tone="white">
+  <Section>
     <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
       <SectionHeading heading={heading} intro={intro} className="lg:sticky lg:top-28 self-start" />
       <StepsRoad items={items || []} finish={finish} />
@@ -44,7 +45,7 @@ export const StepsBlock: React.FC<StepsProps> = ({ heading, intro, items, finish
 
 /* ---------- Valkostir hlið við hlið ---------- */
 export const OptionsBlock: React.FC<OptionsProps> = ({ heading, items }) => (
-  <Section>
+  <Section tone="stone">
     <SectionHeading heading={heading} className="mb-10" />
     <div
       className={cn('grid gap-6', (items || []).length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2')}
@@ -132,8 +133,22 @@ export const PriceListBlock: React.FC<PriceListProps> = ({
   items,
   note,
   links,
+  showCalculator,
+  calculator,
 }) => {
   const priced = (items || []).filter((item) => parsePrice(item.price) !== undefined)
+  const lesson = priced.find((item) => item.calculatorRole === 'perLesson')
+  const once = (items || []).filter((item) => (item.calculatorRole ?? 'once') === 'once')
+  const withCalculator = Boolean(showCalculator && lesson)
+  const min = Math.max(1, calculator?.minLessons ?? 15)
+  const button = (links || []).map(({ link }, i) => (
+    <CMSLink
+      key={i}
+      {...link}
+      appearance={withCalculator ? 'accent' : 'default'}
+      className={withCalculator ? 'w-full' : undefined}
+    />
+  ))
   return (
     <Section>
       {priced.length > 0 && (
@@ -154,8 +169,43 @@ export const PriceListBlock: React.FC<PriceListProps> = ({
           }}
         />
       )}
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
-        <SectionHeading heading={heading} intro={intro} className="self-start" />
+      {withCalculator && <SectionHeading heading={heading} intro={intro} className="mb-10" />}
+      <div
+        className={cn(
+          'grid gap-10',
+          withCalculator
+            ? 'lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12'
+            : 'lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20',
+        )}
+      >
+        {withCalculator && lesson ? (
+          <div className="self-start lg:order-last">
+            <PriceCalculator
+              heading={calculator?.heading || getT().calcHeading}
+              locale={getLocale()}
+              min={min}
+              max={Math.max(min, calculator?.maxLessons ?? 30)}
+              lesson={{ name: lesson.name || '', price: parsePrice(lesson.price)! }}
+              volumeDiscounts={(calculator?.volumeDiscounts || [])
+                .filter((tier) => tier.fromLessons && tier.percent)
+                .map(({ fromLessons, percent }) => ({ fromLessons, percent }))}
+              prepayPercent={calculator?.prepayPercent || 0}
+              prepayTerms={calculator?.prepayTerms}
+              combineDiscounts={Boolean(calculator?.combineDiscounts)}
+              once={once.flatMap((item) => {
+                const price = parsePrice(item.price)
+                return price === undefined ? [] : [{ name: item.name || '', price }]
+              })}
+              missing={once
+                .filter((item) => parsePrice(item.price) === undefined)
+                .map((item) => item.name || '')}
+            >
+              {button}
+            </PriceCalculator>
+          </div>
+        ) : (
+          <SectionHeading heading={heading} intro={intro} className="self-start" />
+        )}
         <div>
           <ul className={cn(card, 'divide-y divide-line/70 px-6 md:px-8')}>
             {(items || []).map((item, i) => (
@@ -197,13 +247,7 @@ export const PriceListBlock: React.FC<PriceListProps> = ({
               {note}
             </p>
           )}
-          {(links || []).length > 0 && (
-            <div className="mt-8">
-              {(links || []).map(({ link }, i) => (
-                <CMSLink key={i} {...link} appearance="default" />
-              ))}
-            </div>
-          )}
+          {!withCalculator && button.length > 0 && <div className="mt-8">{button}</div>}
         </div>
       </div>
     </Section>
@@ -220,7 +264,7 @@ export const AboutBlock: React.FC<AboutProps> = ({ kicker, heading, text, media,
     </div>
   )
   return (
-    <Section tone="white">
+    <Section tone="stone">
       <div
         className={cn(
           'grid gap-10 lg:gap-20',
@@ -272,7 +316,7 @@ export const TestimonialsBlock: React.FC<TestimonialsProps> = ({ heading, items 
   const list = (items || []).filter((item) => item.text)
   if (!list.length) return null
   return (
-    <Section tone="sage">
+    <Section tone="stone">
       <SectionHeading heading={heading} className="mb-10" />
       <div
         className={cn(
@@ -310,7 +354,7 @@ export const CarsBlock: React.FC<CarsProps> = ({ kicker, heading, intro, cars })
   const list = (cars || []).filter((car) => car.name)
   if (!list.length) return null
   return (
-    <Section tone="sage">
+    <Section>
       <div className="mb-10 max-w-2xl">
         {kicker && <p className={kickerClass}>{kicker}</p>}
         {heading && <h2 className="mt-1 text-3xl md:text-[2.5rem]">{heading}</h2>}
@@ -320,17 +364,33 @@ export const CarsBlock: React.FC<CarsProps> = ({ kicker, heading, intro, cars })
         cars={list.map((car, i) => ({
           key: car.id || String(i),
           label: car.label || car.name || '',
+          cutout: Boolean(car.cutout),
           image:
             car.media && typeof car.media === 'object' ? (
               <>
-                <Media
-                  fill
-                  resource={car.media}
-                  imgClassName="object-cover"
-                  size="(min-width: 1024px) 50vw, 100vw"
-                />
+                {car.cutout ? (
+                  <Media
+                    resource={car.media}
+                    pictureClassName="block w-full"
+                    imgClassName="h-auto w-full drop-shadow-[0_16px_12px_rgb(0_48_29/0.22)]"
+                    size="(min-width: 1024px) 55vw, 100vw"
+                  />
+                ) : (
+                  <Media
+                    fill
+                    resource={car.media}
+                    imgClassName="object-cover"
+                    size="(min-width: 1024px) 50vw, 100vw"
+                  />
+                )}
                 {car.media.credit && (
-                  <small className="absolute right-2 bottom-2 rounded bg-black/45 px-1.5 py-0.5 text-[0.68rem] leading-tight text-white/85">
+                  <small
+                    className={
+                      car.cutout
+                        ? 'absolute right-3 bottom-2 text-[0.68rem] leading-tight text-ink-soft'
+                        : 'absolute right-2 bottom-2 rounded bg-black/45 px-1.5 py-0.5 text-[0.68rem] leading-tight text-white/85'
+                    }
+                  >
                     {car.media.credit}
                   </small>
                 )}
@@ -374,7 +434,7 @@ export const FeatureBlock: React.FC<FeatureProps> = ({
 }) => {
   const hasImage = media && typeof media === 'object'
   return (
-    <Section tone="sage">
+    <Section tone="stone">
       <div className={cn('grid gap-10 lg:gap-20 lg:items-center', hasImage && 'lg:grid-cols-2')}>
         {hasImage && (
           <div
@@ -458,7 +518,7 @@ export const FaqBlock: React.FC<FaqProps> = ({ heading, items }) => {
 export const CtaBlock: React.FC<CtaProps> = async ({ heading, text, showPhone, links }) => {
   const settings = showPhone ? await getCachedGlobal('settings', 0)() : null
   return (
-    <Section tone="pine" className="py-14 md:py-20">
+    <Section tone="pine" className="py-14 md:py-16">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <h2 className="text-3xl md:text-[2.5rem] text-white">{heading}</h2>

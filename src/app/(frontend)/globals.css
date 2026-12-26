@@ -23,9 +23,11 @@
   --color-mint: #93d5ae;
   --color-clay: #9a442d;
   --color-coral: #e07a5f;
-  --color-canvas: #f8faf9;
-  --color-sage: #eef2ef;
-  --color-line: #d5ddd7;
+  /* Hlýr grunnur: canvas er síðan sjálf, stone skilur kafla að, sage er ljósgrænn flötur á hvítu */
+  --color-canvas: #faf7f1;
+  --color-stone: #f1ebe0;
+  --color-sage: #eaf1ea;
+  --color-line: #dfd8ca;
   --color-ink: #191c1c;
   --color-ink-soft: #2f3633;
   --color-muted: #4f5953;
@@ -153,6 +155,73 @@
   .hero-reveal {
     animation: none;
   }
+}
+
+/* Kennslubílarnir: valinn bíll dofnar inn og rennur stutt til hægri, hinn dofnar út (CarSwitch) */
+@keyframes car-in {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+@keyframes car-out {
+  from {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .car-in {
+    animation: car-in 0.45s cubic-bezier(0.2, 0, 0, 1) both;
+  }
+  .car-out {
+    animation: car-out 0.25s ease-out;
+  }
+}
+
+/* Sleði reiknivélarinnar: vegur með miðlínu og bíll séður ofan frá */
+.road-range {
+  --road:
+    repeating-linear-gradient(
+        to right,
+        var(--color-coral) 0 12px,
+        transparent 12px 22px
+      )
+      center / 100% 3px no-repeat,
+    #1b5e3f;
+  --car: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2744%27%20height%3D%2728%27%20viewBox%3D%270%200%2044%2028%27%3E%3Crect%20x%3D%271%27%20y%3D%272%27%20width%3D%2742%27%20height%3D%2724%27%20rx%3D%278%27%20fill%3D%27%23e07a5f%27%2F%3E%3Cpath%20d%3D%27M28%206v16l6.5-2a2.5%202.5%200%200%200%201.8-2.4v-7.200a2.5%202.5%200%200%200-1.800-2.400z%27%20fill%3D%27%2300301d%27%20fill-opacity%3D%27.75%27%2F%3E%3Cpath%20d%3D%27M12%206.500v15l-4.500-1.300a2%202%200%200%201-1.500-2v-8.400a2%202%200%200%201%201.500-2z%27%20fill%3D%27%2300301d%27%20fill-opacity%3D%27.55%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%276.500%27%20width%3D%2712%27%20height%3D%2715%27%20rx%3D%272.500%27%20fill%3D%27%23fff%27%20fill-opacity%3D%27.22%27%2F%3E%3C%2Fsvg%3E");
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  appearance: none;
+  background: transparent;
+  cursor: grab;
+}
+.road-range:active {
+  cursor: grabbing;
+}
+.road-range::-webkit-slider-runnable-track {
+  height: 22px;
+  border-radius: 6px;
+  background: var(--road);
+}
+.road-range::-moz-range-track {
+  height: 22px;
+  border-radius: 6px;
+  background: var(--road);
+}
+.road-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 44px;
+  height: 28px;
+  margin-top: -3px;
+  background: var(--car) center / contain no-repeat;
+}
+.road-range::-moz-range-thumb {
+  width: 44px;
+  height: 28px;
+  border: 0;
+  border-radius: 0;
+  background: var(--car) center / contain no-repeat;
 }
 
 /* Pláss undir föstu stikunni í síma svo hún hylji ekki neðsta hluta fótsins */

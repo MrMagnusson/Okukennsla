@@ -412,9 +412,47 @@ export interface PriceListBlock {
         unit?: string | null;
         description?: string | null;
         highlight?: boolean | null;
+        /**
+         * Skiptir aðeins máli ef kveikt er á reiknivélinni hér fyrir neðan.
+         */
+        calculatorRole?: ('once' | 'perLesson' | 'none') | null;
         id?: string | null;
       }[]
     | null;
+  /**
+   * Gesturinn velur fjölda ökutíma og sér samtöluna. Verðin koma úr liðunum hér fyrir ofan.
+   */
+  showCalculator?: boolean | null;
+  calculator?: {
+    /**
+     * Ef þetta er autt birtist „Hvað kostar ökunámið?“
+     */
+    heading?: string | null;
+    minLessons?: number | null;
+    maxLessons?: number | null;
+    /**
+     * Gildir um alla ökutímana þegar fjöldinn nær þrepinu, ekki um ökuskóla og próf. Hæsta þrepið sem næst gildir. Ef ekkert þrep er skráð er enginn magnafsláttur.
+     */
+    volumeDiscounts?:
+      | {
+          fromLessons: number;
+          percent: number;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Gestir geta þá hakað við „Ég greiði fyrirfram“. Gildir aðeins um ökutímana. Ef þetta er autt sést valið ekki.
+     */
+    prepayPercent?: number | null;
+    /**
+     * Birtist þegar hakað er við fyrirframgreiðslu, t.d. hvað fæst endurgreitt ef nemandi hættir.
+     */
+    prepayTerms?: string | null;
+    /**
+     * Ef ekki er hakað við þetta gildir aðeins sá afsláttur sem er hærri.
+     */
+    combineDiscounts?: boolean | null;
+  };
   /**
    * Birtist undir verðskránni, t.d. „Ökustund er 45 mínútur.“
    */
@@ -466,6 +504,10 @@ export interface CarsBlock {
          */
         name?: string | null;
         media?: (number | null) | Media;
+        /**
+         * Hakaðu við þetta ef myndin er PNG eða WebP með gegnsæjum bakgrunni. Þá stendur bíllinn á ljósgrænum fleti. Best er að bíllinn snúi til hægri. Venjulegar myndir fylla allan flötinn.
+         */
+        cutout?: boolean | null;
         text?: string | null;
         points?:
           | {
@@ -1159,7 +1201,26 @@ export interface PriceListBlockSelect<T extends boolean = true> {
         unit?: T;
         description?: T;
         highlight?: T;
+        calculatorRole?: T;
         id?: T;
+      };
+  showCalculator?: T;
+  calculator?:
+    | T
+    | {
+        heading?: T;
+        minLessons?: T;
+        maxLessons?: T;
+        volumeDiscounts?:
+          | T
+          | {
+              fromLessons?: T;
+              percent?: T;
+              id?: T;
+            };
+        prepayPercent?: T;
+        prepayTerms?: T;
+        combineDiscounts?: T;
       };
   note?: T;
   links?:
@@ -1193,6 +1254,7 @@ export interface CarsBlockSelect<T extends boolean = true> {
         label?: T;
         name?: T;
         media?: T;
+        cutout?: T;
         text?: T;
         points?:
           | T
