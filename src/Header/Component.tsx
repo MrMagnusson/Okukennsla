@@ -2,10 +2,12 @@ import { getCachedGlobal } from '@/utilities/getGlobals'
 import { getLinkHref } from '@/components/Link'
 import React from 'react'
 
-import { getLocale } from '@/i18n/server'
+import { getLocale, getT } from '@/i18n/server'
 import { englishEnabled } from '@/utilities/englishEnabled'
+import { real } from '@/utilities/seo'
 
 import { HeaderClient, type NavItem } from './Component.client'
+import { MobileBar } from './MobileBar'
 
 export async function Header() {
   const [header, settings, showLanguages] = await Promise.all([
@@ -29,14 +31,17 @@ export async function Header() {
       : null
 
   return (
-    <HeaderClient
-      cta={cta}
-      items={items}
-      locale={getLocale()}
-      phone={settings?.phone || undefined}
-      showLanguages={showLanguages}
-      name={settings?.name || 'Ökukennsla'}
-      tagline={settings?.tagline || undefined}
-    />
+    <>
+      <HeaderClient
+        cta={cta}
+        items={items}
+        locale={getLocale()}
+        phone={real(settings?.phone)}
+        showLanguages={showLanguages}
+        name={settings?.name || 'Ökukennsla'}
+        tagline={settings?.tagline || undefined}
+      />
+      <MobileBar cta={cta} phone={real(settings?.phone)} callLabel={getT().call} />
+    </>
   )
 }
