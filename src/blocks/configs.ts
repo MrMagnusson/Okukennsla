@@ -155,6 +155,135 @@ export const PriceListBlock: Block = {
         },
         { name: 'description', type: 'textarea', label: 'Lýsing', admin: { rows: 2 } },
         { name: 'highlight', type: 'checkbox', label: 'Merkja sem „Mælt með“' },
+        {
+          name: 'calculatorRole',
+          type: 'select',
+          label: 'Í reiknivélinni',
+          defaultValue: 'once',
+          options: [
+            { label: 'Greitt einu sinni (t.d. ökuskóli, próf)', value: 'once' },
+            { label: 'Margfaldað með fjölda ökutíma', value: 'perLesson' },
+            { label: 'Ekki með í reiknivélinni', value: 'none' },
+          ],
+          admin: {
+            description: 'Skiptir aðeins máli ef kveikt er á reiknivélinni hér fyrir neðan.',
+          },
+        },
+      ],
+    },
+    {
+      name: 'showCalculator',
+      type: 'checkbox',
+      label: 'Sýna reiknivél fyrir heildarkostnað',
+      defaultValue: false,
+      admin: {
+        description:
+          'Gesturinn velur fjölda ökutíma og sér samtöluna. Verðin koma úr liðunum hér fyrir ofan.',
+      },
+    },
+    {
+      name: 'calculator',
+      type: 'group',
+      label: 'Reiknivél',
+      admin: { condition: (_, siblingData) => Boolean(siblingData?.showCalculator) },
+      fields: [
+        {
+          name: 'heading',
+          type: 'text',
+          label: 'Fyrirsögn',
+          admin: { description: 'Ef þetta er autt birtist „Hvað kostar ökunámið?“' },
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'minLessons',
+              type: 'number',
+              label: 'Fæstir ökutímar',
+              defaultValue: 15,
+              min: 1,
+              max: 100,
+              admin: { width: '50%' },
+            },
+            {
+              name: 'maxLessons',
+              type: 'number',
+              label: 'Flestir ökutímar',
+              defaultValue: 30,
+              min: 1,
+              max: 100,
+              admin: { width: '50%' },
+            },
+          ],
+        },
+        {
+          name: 'volumeDiscounts',
+          type: 'array',
+          label: 'Magnafsláttur',
+          labels: { singular: 'Þrep', plural: 'Þrep' },
+          maxRows: 4,
+          admin: {
+            description:
+              'Gildir um alla ökutímana þegar fjöldinn nær þrepinu, ekki um ökuskóla og próf. Hæsta þrepið sem næst gildir. Ef ekkert þrep er skráð er enginn magnafsláttur.',
+          },
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'fromLessons',
+                  type: 'number',
+                  label: 'Frá fjölda ökutíma',
+                  required: true,
+                  min: 1,
+                  max: 100,
+                  admin: { width: '50%' },
+                },
+                {
+                  name: 'percent',
+                  type: 'number',
+                  label: 'Afsláttur í %',
+                  required: true,
+                  min: 0,
+                  max: 100,
+                  admin: { width: '50%' },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          name: 'prepayPercent',
+          type: 'number',
+          label: 'Afsláttur í % ef greitt er fyrirfram',
+          min: 0,
+          max: 100,
+          admin: {
+            description:
+              'Gestir geta þá hakað við „Ég greiði fyrirfram“. Gildir aðeins um ökutímana. Ef þetta er autt sést valið ekki.',
+          },
+        },
+        {
+          name: 'prepayTerms',
+          type: 'textarea',
+          label: 'Skilmálar fyrirframgreiðslu',
+          admin: {
+            rows: 2,
+            condition: (_, siblingData) => Boolean(siblingData?.prepayPercent),
+            description:
+              'Birtist þegar hakað er við fyrirframgreiðslu, t.d. hvað fæst endurgreitt ef nemandi hættir.',
+          },
+        },
+        {
+          name: 'combineDiscounts',
+          type: 'checkbox',
+          label: 'Leggja afslættina saman',
+          defaultValue: false,
+          admin: {
+            condition: (_, siblingData) => Boolean(siblingData?.prepayPercent),
+            description: 'Ef ekki er hakað við þetta gildir aðeins sá afsláttur sem er hærri.',
+          },
+        },
       ],
     },
     {
@@ -357,6 +486,16 @@ export const CarsBlock: Block = {
           ],
         },
         { name: 'media', type: 'upload', relationTo: 'media', label: 'Mynd' },
+        {
+          name: 'cutout',
+          type: 'checkbox',
+          label: 'Bakgrunnurinn er klipptur út',
+          defaultValue: false,
+          admin: {
+            description:
+              'Hakaðu við þetta ef myndin er PNG eða WebP með gegnsæjum bakgrunni. Þá stendur bíllinn á ljósgrænum fleti. Best er að bíllinn snúi til hægri. Venjulegar myndir fylla allan flötinn.',
+          },
+        },
         { name: 'text', type: 'textarea', label: 'Texti', admin: { rows: 3 } },
         {
           name: 'points',
