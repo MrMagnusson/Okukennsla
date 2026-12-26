@@ -15,14 +15,14 @@ const IMAGES = [
     replaces: /^xpeng[-_]g6(?!-utklippt)/i,
     car: /xpeng/i,
     file: 'xpeng-g6-utklippt.webp',
-    alt: { is: 'Hvítur Xpeng G6 rafbíll, séður aftan frá hlið', en: 'White Xpeng G6 electric car, rear side view' },
+    alt: 'Hvítur Xpeng G6 rafbíll, séður aftan frá hlið',
     credit: null,
   },
   {
     replaces: /^kia[-_]xceed(?!-utklippt)/i,
     car: /xceed/i,
     file: 'kia-xceed-utklippt.webp',
-    alt: { is: 'Blár Kia XCeed, séður að framan', en: 'Blue Kia XCeed, front view' },
+    alt: 'Blár Kia XCeed, séður að framan',
     // Leyfið krefst þess að höfundar sé getið og að sagt sé frá breytingum á myndinni.
     credit: 'Mynd: Alexander Migl, CC BY-SA 4.0, klippt úr bakgrunni',
   },
@@ -57,21 +57,13 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
 
   const ids = new Map<string, number>()
   for (const image of new Set(matches.values())) {
+    // Án `req`: myndageymslan sleppir annars öllum myndum nema þeirri fyrstu í sömu beiðni.
     const created = await payload.create({
       collection: 'media',
-      data: { alt: image.alt.is, credit: image.credit },
+      data: { alt: image.alt, credit: image.credit },
       filePath: path.resolve(dirname, 'data/myndir', image.file),
       locale: 'is',
-      context,
-      req,
-    })
-    await payload.update({
-      collection: 'media',
-      id: created.id,
-      data: { alt: image.alt.en },
-      locale: 'en',
-      context,
-      req,
+      context: { ...context },
     })
     ids.set(image.file, created.id)
   }
