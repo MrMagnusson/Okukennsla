@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 import React, { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
-import { localizePath, switchLocalePath, type Locale } from '@/i18n/config'
+import { localizePath, publicPath, switchLocalePath, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionary'
 import { formatPhone, phoneHref } from '@/utilities/contact'
 import { cn } from '@/utilities/ui'
@@ -38,7 +38,7 @@ export const HeaderClient: React.FC<Props> = ({
   phone,
   showLanguages,
 }) => {
-  const pathname = usePathname()
+  const pathname = publicPath(usePathname())
   const t = getDictionary(locale)
   const home = localizePath('/', locale)
   // Valmyndin er opin fyrir eina slóð; hún lokast sjálfkrafa þegar farið er á aðra síðu.
@@ -75,18 +75,18 @@ export const HeaderClient: React.FC<Props> = ({
           </div>
         </div>
       )}
-      <div className="container flex items-center justify-between gap-6 h-[4.5rem]">
+      <div className="container flex items-center justify-between gap-3 md:gap-6 h-[4.5rem]">
         <Link
           href={home}
-          className="flex items-center gap-3 shrink-0"
+          className="flex min-w-0 items-center gap-3 md:shrink-0"
           aria-label={`${name} – ${t.homeSuffix}`}
         >
           {/* Merki: tígulskilti, eins og aðalbrautarmerki */}
-          <span aria-hidden className="grid place-items-center size-10 rounded-md bg-pine">
+          <span aria-hidden className="grid place-items-center size-10 shrink-0 rounded-md bg-pine">
             <span className="block size-[15px] rotate-45 rounded-[3px] bg-coral ring-2 ring-white ring-offset-[3px] ring-offset-pine" />
           </span>
           <span className="leading-tight">
-            <span className="block font-display font-semibold text-[1.05rem] tracking-tight text-ink">{name}</span>
+            <span className="block font-display font-semibold text-[0.95rem] sm:text-[1.05rem] tracking-tight text-ink">{name}</span>
             {tagline && <span className="block text-[0.8rem] text-muted">{tagline}</span>}
           </span>
         </Link>
@@ -117,7 +117,7 @@ export const HeaderClient: React.FC<Props> = ({
 
         <button
           type="button"
-          className="md:hidden -mr-2 p-2"
+          className="md:hidden -mr-2 shrink-0 p-2"
           aria-expanded={open}
           aria-controls="farsimavalmynd"
           onClick={() => setOpenAt(open ? null : pathname)}

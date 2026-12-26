@@ -19,10 +19,18 @@ export const localizePath = (href: string, locale: Locale): string => {
   return href === '/' ? '/en' : `/en${href}`
 }
 
+/**
+ * Slóðin eins og gesturinn sér hana. Á Vercel skilar usePathname innri slóðinni (/is/verdskra)
+ * á síðum sem eru smíðaðar fyrir fram, sjá src/proxy.ts.
+ */
+export const publicPath = (pathname: string): string =>
+  pathname === '/is' ? '/' : pathname.startsWith('/is/') ? pathname.slice(3) : pathname
+
 /** Sama síða á hinu tungumálinu. */
 export const switchLocalePath = (pathname: string, target: Locale): string => {
-  const base = pathname === '/en' ? '/' : pathname.startsWith('/en/') ? pathname.slice(3) : pathname
-  return localizePath(base || '/', target)
+  const path = publicPath(pathname)
+  const base = path === '/en' ? '/' : path.startsWith('/en/') ? path.slice(3) : path
+  return localizePath(base, target)
 }
 
 export const ogLocale: Record<Locale, string> = { is: 'is_IS', en: 'en_US' }

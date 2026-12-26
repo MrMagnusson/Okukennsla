@@ -155,6 +155,13 @@
   }
 }
 
+/* Pláss undir föstu stikunni í síma svo hún hylji ekki neðsta hluta fótsins */
+@media (width < 48rem) {
+  body:has([data-mobile-bar]) > footer {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* Texti úr ritlinum */
 .payload-richtext {
   --tw-prose-body: var(--color-ink-soft);

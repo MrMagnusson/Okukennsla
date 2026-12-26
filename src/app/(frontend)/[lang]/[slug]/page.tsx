@@ -11,6 +11,7 @@ import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
+import { hidePlaceholders } from '@/utilities/hidePlaceholders'
 import { englishEnabled } from '@/utilities/englishEnabled'
 import { isLocale, type Locale } from '@/i18n/config'
 import { setLocale } from '@/i18n/server'
@@ -59,7 +60,7 @@ export default async function Page({ params }: Args) {
     <article>
       {draft && <LivePreviewListener />}
       <RenderHero {...page.hero} />
-      <RenderBlocks blocks={page.layout} />
+      <RenderBlocks blocks={draft ? page.layout : hidePlaceholders(page.layout)} />
     </article>
   )
 }

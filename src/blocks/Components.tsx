@@ -174,7 +174,13 @@ export const PriceListBlock: React.FC<PriceListProps> = ({
                     className="flex-1 border-b-2 border-dotted border-line translate-y-[-5px] hidden sm:block"
                   />
                   <p className="ml-auto text-right shrink-0">
-                    <span className="font-display font-semibold text-lg md:text-xl text-pine tabular-nums">
+                    <span
+                      className={
+                        item.price === getT().priceMissing
+                          ? 'text-muted'
+                          : 'font-display font-semibold text-lg md:text-xl text-pine tabular-nums'
+                      }
+                    >
                       {formatPrice(item.price, getLocale())}
                     </span>
                     {item.unit && <span className="block text-sm text-muted">{item.unit}</span>}
