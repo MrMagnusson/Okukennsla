@@ -16,6 +16,7 @@ import * as migration_20261213_100000_forsida_kaflar_efni from './20261213_10000
 import * as migration_20261213_110000_bilamyndir from './20261213_110000_bilamyndir';
 import * as migration_20261226_230000_reiknivel_og_rod from './20261226_230000_reiknivel_og_rod';
 import * as migration_20261226_233000_utklipptir_bilar from './20261226_233000_utklipptir_bilar';
+import * as migration_20261227_000000_kia_mynd from './20261227_000000_kia_mynd';
 
 // Röðin skiptir máli: gagnabreytingar (upphafsefni, þýðing) nota nýjasta skipulag gagnagrunnsins,
 // svo töflubreytingar verða að koma á undan þeim. Payload keyrir allar breytingar sem hafa ekki
@@ -110,5 +111,10 @@ export const migrations = [
     up: migration_20261226_233000_utklipptir_bilar.up,
     down: migration_20261226_233000_utklipptir_bilar.down,
     name: '20261226_233000_utklipptir_bilar',
+  },
+  {
+    up: migration_20261227_000000_kia_mynd.up,
+    down: migration_20261227_000000_kia_mynd.down,
+    name: '20261227_000000_kia_mynd',
   },
 ];

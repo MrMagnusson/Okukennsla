@@ -54,8 +54,8 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
           data: { alt: img.alt, credit: img.credit },
           filePath: path.resolve(dirname, 'data/myndir', img.file),
           locale: 'is',
-          context,
-          req,
+          // Án `req`: myndageymslan sleppir annars öllum myndum nema þeirri fyrstu í sömu beiðni.
+          context: { ...context },
         })
       ).id
     }
