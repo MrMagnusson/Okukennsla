@@ -83,7 +83,7 @@ export async function Footer() {
         )}
       </div>
       <div className="border-t border-white/10">
-        <p className="container py-5 text-sm text-white/45">
+        <p className="container py-5 text-sm text-white/65">
           © {year} {settings?.name}
         </p>
       </div>

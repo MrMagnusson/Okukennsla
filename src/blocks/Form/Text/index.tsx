@@ -5,9 +5,17 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import React from 'react'
 
+import { fieldAria } from '../aria'
 import { Error } from '../Error'
 import { RequiredMark } from '../RequiredMark'
 import { Width } from '../Width'
+
+/** Símanúmer og nafn þekkjast á heiti reitsins: rétt lyklaborð í síma og sjálfvirk útfylling. */
+const inputHints = (name: string) => {
+  if (/^(s[ií]m|phone|tel)/i.test(name)) return { type: 'tel', autoComplete: 'tel' }
+  if (/^(nafn|name)$/i.test(name)) return { type: 'text', autoComplete: 'name' }
+  return { type: 'text' }
+}
 
 export const Text: React.FC<
   TextField & {
@@ -26,7 +34,13 @@ export const Text: React.FC<
           </span>
         )}
       </Label>
-      <Input defaultValue={defaultValue} id={name} type="text" {...register(name, { required })} />
+      <Input
+        defaultValue={defaultValue}
+        id={name}
+        {...inputHints(name)}
+        {...fieldAria(name, errors, required)}
+        {...register(name, { required })}
+      />
       {errors[name] && <Error name={name} />}
     </Width>
   )

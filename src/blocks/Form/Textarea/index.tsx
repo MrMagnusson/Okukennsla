@@ -5,6 +5,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea as TextAreaComponent } from '@/components/ui/textarea'
 import React from 'react'
 
+import { fieldAria } from '../aria'
 import { Error } from '../Error'
 import { RequiredMark } from '../RequiredMark'
 import { Width } from '../Width'
@@ -32,6 +33,7 @@ export const Textarea: React.FC<
         defaultValue={defaultValue}
         id={name}
         rows={rows}
+        {...fieldAria(name, errors, required)}
         {...register(name, { required: required })}
       />
 

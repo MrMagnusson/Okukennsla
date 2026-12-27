@@ -7,6 +7,7 @@ import { Checkbox as CheckboxUi } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
 import React from 'react'
 
+import { fieldAria } from '../aria'
 import { Error } from '../Error'
 import { RequiredMark } from '../RequiredMark'
 import { Width } from '../Width'
@@ -26,6 +27,7 @@ export const Checkbox: React.FC<
         <CheckboxUi
           defaultChecked={defaultValue}
           id={name}
+          {...fieldAria(name, errors, required)}
           {...props}
           onCheckedChange={(checked) => {
             setValue(props.name, checked)
