@@ -42,7 +42,8 @@
   --color-primary: var(--color-pine);
   --color-primary-foreground: #ffffff;
   --color-border: var(--color-line);
-  --color-input: var(--color-line);
+  /* Rammi utan um reiti: dekkri en aðrar línur svo reitirnir sjáist vel (birtuskil 3:1) */
+  --color-input: #8c8778;
   --color-ring: var(--color-pine);
   --color-popover: #ffffff;
   --color-popover-foreground: var(--color-ink);
@@ -260,6 +261,13 @@
 [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
+}
+/* Fyrsti kafli undir lágum haus sést strax við komu og á því ekki að bíða eftir hreyfingu */
+[data-hero='simple'] + section > [data-reveal],
+article > section:first-child > [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {

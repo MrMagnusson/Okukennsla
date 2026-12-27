@@ -14,6 +14,7 @@ import { fieldClass } from '@/components/ui/input'
 import { cn } from '@/utilities/ui'
 import { Controller } from 'react-hook-form'
 
+import { fieldAria } from '../aria'
 import { Error } from '../Error'
 import { ChoosePlaceholder, RequiredMark } from '../RequiredMark'
 import { Width } from '../Width'
@@ -38,12 +39,17 @@ export const Select: React.FC<
         control={control}
         defaultValue={defaultValue}
         name={name}
-        render={({ field: { onChange, value } }) => {
+        render={({ field: { onChange, ref, value } }) => {
           const controlledValue = options.find((t) => t.value === value)
 
           return (
             <SelectComponent onValueChange={(val) => onChange(val)} value={controlledValue?.value}>
-              <SelectTrigger className={cn(fieldClass, 'h-12 w-full text-base')} id={name}>
+              <SelectTrigger
+                className={cn(fieldClass, 'h-12 w-full text-base')}
+                id={name}
+                ref={ref}
+                {...fieldAria(name, errors, required)}
+              >
                 <SelectValue placeholder={<ChoosePlaceholder />} />
               </SelectTrigger>
               <SelectContent>

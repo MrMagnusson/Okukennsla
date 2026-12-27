@@ -96,7 +96,7 @@ export async function GET() {
       real(settings?.phoneHours) && `- Símatími: ${settings!.phoneHours}`,
       real(settings?.email) && `- Netfang: ${settings!.email}`,
       `- Bóka tíma: ${url}/hafa-samband`,
-      '- Tungumál kennslu: íslenska',
+      `- Tungumál kennslu: ${settings?.englishEnabled ? 'íslenska og enska' : 'íslenska'}`,
     ].filter(Boolean) as string[]),
     '',
     '## Síður',

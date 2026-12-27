@@ -19,7 +19,7 @@ export const RenderHero: React.FC<Page['hero']> = (hero) => {
 
   if (type === 'simple') {
     return (
-      <section className="bg-canvas border-b border-line/70">
+      <section data-hero="simple" className="bg-canvas border-b border-line/70">
         <div className="container pt-12 pb-14 md:pt-20 md:pb-20">
           <h1 className="text-[2.25rem] md:text-[3.25rem] whitespace-pre-line max-w-3xl">
             {heading}
