@@ -6,6 +6,7 @@ import type { Page } from '@/payload-types'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import { getServerSideURL } from '@/utilities/getURL'
 import { real } from '@/utilities/seo'
+import { siteClosed } from '@/utilities/siteClosed'
 
 /**
  * /llms.txt: samantekt á vefnum í hreinum texta fyrir gervigreind (ChatGPT, Claude, Perplexity o.fl.).
@@ -65,6 +66,12 @@ const blockLines = (block: NonNullable<Page['layout']>[number]): string[] => {
 }
 
 export async function GET() {
+  if (await siteClosed()) {
+    return new Response('Vefurinn er ekki opinn enn.\n', {
+      headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
+    })
+  }
+
   const url = getServerSideURL()
   const [settings, payload] = await Promise.all([
     getCachedGlobal('settings', 0, 'is')().catch(() => null),

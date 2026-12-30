@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
+import { ClosedPage } from '@/components/ClosedPage'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
 import { RevealOnScroll } from '@/components/Reveal'
@@ -16,6 +17,7 @@ import { getDictionary } from '@/i18n/dictionary'
 import { setLocale } from '@/i18n/server'
 import { cn } from '@/utilities/ui'
 import { getServerSideURL } from '@/utilities/getURL'
+import { closedForVisitor } from '@/utilities/siteClosed'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
 import '../globals.css'
@@ -46,6 +48,7 @@ export default async function RootLayout({ children, params }: Props) {
   setLocale(lang)
   const t = getDictionary(lang)
   const { isEnabled } = await draftMode()
+  const closed = await closedForVisitor()
 
   return (
     <html className={cn(instrument.variable, sora.variable)} lang={lang}>
@@ -64,12 +67,18 @@ export default async function RootLayout({ children, params }: Props) {
           {t.skipToContent}
         </a>
         <LocaleProvider locale={lang}>
-          <AdminBar adminBarProps={{ preview: isEnabled }} />
-          <Header />
-          <main id="efni">{children}</main>
-          <Footer />
-          <StructuredData />
-          <RevealOnScroll />
+          {closed ? (
+            <ClosedPage />
+          ) : (
+            <>
+              <AdminBar adminBarProps={{ preview: isEnabled }} />
+              <Header />
+              <main id="efni">{children}</main>
+              <Footer />
+              <StructuredData />
+              <RevealOnScroll />
+            </>
+          )}
         </LocaleProvider>
       </body>
     </html>

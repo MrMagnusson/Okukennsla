@@ -5,6 +5,7 @@ import { unstable_cache } from 'next/cache'
 
 import { getServerSideURL } from '@/utilities/getURL'
 import { englishEnabled } from '@/utilities/englishEnabled'
+import { siteClosed } from '@/utilities/siteClosed'
 
 const getPagesSitemap = unstable_cache(
   async () => {
@@ -57,7 +58,7 @@ const getPagesSitemap = unstable_cache(
 )
 
 export async function GET() {
-  const sitemap = await getPagesSitemap()
+  const sitemap = (await siteClosed()) ? [] : await getPagesSitemap()
 
   return getServerSideSitemap(sitemap)
 }

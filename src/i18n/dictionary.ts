@@ -44,6 +44,8 @@ const is = {
   notFoundTitle: 'Þessi leið er lokuð',
   notFoundText: 'Síðan sem þú leitaðir að finnst ekki. Kannski var hún færð eða henni eytt.',
   backHome: 'Aftur á forsíðu',
+  closedHeading: 'Vefurinn opnar fljótlega',
+  login: 'Innskráning',
 }
 
 export type Dictionary = typeof is
@@ -91,6 +93,8 @@ const en: Dictionary = {
   notFoundTitle: 'This road is closed',
   notFoundText: 'The page you were looking for does not exist. It may have been moved or deleted.',
   backHome: 'Back to the home page',
+  closedHeading: 'Opening soon',
+  login: 'Log in',
 }
 
 export const dictionaries: Record<Locale, Dictionary> = { is, en }
