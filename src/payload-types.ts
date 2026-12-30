@@ -1717,6 +1717,15 @@ export interface Setting {
    * Þegar hakað er við birtist val um tungumál efst á síðunni og enska útgáfan á /en. Skrifaðu enska textann fyrst: veldu „English“ efst í vefstjórninni. Þar sem enska vantar birtist íslenskan.
    */
   englishEnabled?: boolean | null;
+  /**
+   * Þegar hakað er við sjá gestir aðeins stutta síðu með textanum hér fyrir neðan og leitarvélar eru beðnar um að birta vefinn ekki. Þú sérð vefinn áfram: smelltu á „Innskráning“ neðst á lokuðu síðunni.
+   */
+  siteClosed?: boolean | null;
+  closedHeading?: string | null;
+  /**
+   * Símanúmerið birtist sjálfkrafa fyrir neðan textann.
+   */
+  closedText?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1812,6 +1821,9 @@ export interface SettingsSelect<T extends boolean = true> {
   instagram?: T;
   facebook?: T;
   englishEnabled?: T;
+  siteClosed?: T;
+  closedHeading?: T;
+  closedText?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

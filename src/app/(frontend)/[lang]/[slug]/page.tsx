@@ -13,6 +13,7 @@ import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import { hidePlaceholders } from '@/utilities/hidePlaceholders'
 import { englishEnabled } from '@/utilities/englishEnabled'
+import { closedForVisitor } from '@/utilities/siteClosed'
 import { isLocale, type Locale } from '@/i18n/config'
 import { setLocale } from '@/i18n/server'
 
@@ -49,6 +50,8 @@ export default async function Page({ params }: Args) {
   const { lang, slug = 'home' } = await params
   const locale = await resolveLocale(lang)
   if (!locale) notFound()
+  // Umgjörðin (layout) sýnir lokuðu síðuna; efnið má ekki fylgja með.
+  if (await closedForVisitor()) return null
   const page = await queryPageBySlug(decodeURIComponent(slug), locale)
 
   if (!page) {
@@ -69,6 +72,12 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { lang, slug = 'home' } = await params
   const locale = await resolveLocale(lang)
   if (!locale) return {}
+  if (await closedForVisitor()) {
+    return {
+      ...(await generateMeta({ doc: null, locale })),
+      robots: { index: false, follow: false },
+    }
+  }
   return generateMeta({
     doc: await queryPageBySlug(decodeURIComponent(slug), locale),
     locale,
